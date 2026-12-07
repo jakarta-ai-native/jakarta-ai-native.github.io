@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jakarta AI Native — Sistem Audit & Otomasi Operasional UMKM/F&B</title>
+  <style>
+    :root { --bg: #0b1120; --card: #111827; --border: #1f2937; --accent: #10b981; --text: #f3f4f6; --muted: #9ca3af; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px 16px 48px; }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .badge { display: inline-block; background: rgba(16,185,129,0.15); color: var(--accent); border: 1px solid rgba(16,185,129,0.4); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.4px; }
+    h1 { font-size: 28px; line-height: 1.25; margin: 14px 0 10px; }
+    p.lead { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .card h2 { font-size: 18px; margin: 0 0 12px; color: #fff; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+    input { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid #374151; background: #0f172a; color: #fff; font-size: 15px; }
+    .res-box { margin-top: 16px; padding: 14px; border-radius: 10px; background: #0f172a; border-left: 4px solid var(--accent); font-size: 14px; }
+    .btn { display: block; width: 100%; text-align: center; background: var(--accent); color: #052e16; font-weight: 700; text-decoration: none; padding: 14px; border-radius: 10px; font-size: 15px; margin-top: 16px; }
+    ul.feat { padding-left: 18px; margin: 0; color: #d1d5db; font-size: 14px; }
+    ul.feat li { margin-bottom: 8px; }
+    footer { text-align: center; color: #6b7280; font-size: 12px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">JAKARTA AI NATIVE • SENTINEL AI</span>
+    <h1>Tutup Kebocoran Bahan Baku & Pantau Laba F&B Secara Real-Time</h1>
+    <p class="lead">Asisten AI operasional berbasis Telegram untuk pemilik UMKM dan bisnis kuliner multi-cabang. Audit laporan kasir CSV/Excel/PDF, hitung HPP, dan deteksi pemborosan dalam hitungan detik.</p>
+
+    <div class="card">
+      <h2>Simulasi Cepat Kesehatan HPP Outlet Anda</h2>
+      <label>Omzet Kotor Bulanan (Rp)</label>
+      <input type="number" id="omzet" value="65000000" oninput="hitung()" />
+      <label>Total Belanja Bahan Baku / COGS (Rp)</label>
+      <input type="number" id="bahan" value="26500000" oninput="hitung()" />
+      <label>Biaya Operasional & Gaji (Rp)</label>
+      <input type="number" id="opex" value="19000000" oninput="hitung()" />
+      <div class="res-box" id="hasil"></div>
+    </div>
+
+    <div class="card">
+      <h2>Kapabilitas Utama Sentinel AI</h2>
+      <ul class="feat">
+        <li><strong>Audit Dokumen Otomatis:</strong> Unggah laporan kasir (CSV, Excel, PDF) dan temukan pos belanja yang membengkak.</li>
+        <li><strong>Kalkulator HPP & Titik Impas (BEP):</strong> Validasi margin kotor setiap menu sebelum promo dijalankan.</li>
+        <li><strong>Memori SOP & Harga Bahan:</strong> Simpan standar resep dan harga supplier agar tim operasional tetap patuh.</li>
+      </ul>
+      <a class="btn" href="https://t.me/Jakarta_AiNativebot?start=konsultasi" target="_blank">Coba Langsung Sentinel AI di Telegram →</a>
+    </div>
+
+    <footer>© 2026 Jakarta AI Native • Human-AI Collaboration for SMEs</footer>
+  </div>
+
+  <script>
+    function fmt(n) { return "Rp " + Math.round(n).toLocaleString("id-ID"); }
+    function hitung() {
+      const o = parseFloat(document.getElementById("omzet").value) || 0;
+      const b = parseFloat(document.getElementById("bahan").value) || 0;
+      const x = parseFloat(document.getElementById("opex").value) || 0;
+      if (o <= 0) return;
+      const hpp = (b / o) * 100;
+      const net = o - b - x;
+      const netPct = (net / o) * 100;
+      const hemat = Math.max(0, b - (o * 0.32));
+      const status = hpp <= 35 ? "🟢 IDEAL (≤ 35%)" : "🔴 BOCOR (> 35%)";
+      document.getElementById("hasil").innerHTML =
+        `<strong>Rasio HPP:</strong> ${hpp.toFixed(1)}% — <strong>${status}</strong><br>` +
+        `<strong>Laba Bersih:</strong> ${fmt(net)} (${netPct.toFixed(1)}%)<br>` +
+        `<strong>Potensi Penghematan (Target 32%):</strong> ${fmt(hemat)}/bulan`;
+    }
+    hitung();
+  </script>
+</body>
+</html>
