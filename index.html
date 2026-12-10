@@ -1,76 +1,938 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jakarta AI Native — Sistem Audit & Otomasi Operasional UMKM/F&B</title>
+  <title>Jakarta AI Native — Sentinel AI: Asisten Kasir Chat &amp; Pengendali HPP UMKM</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg: #0b1120; --card: #111827; --border: #1f2937; --accent: #10b981; --text: #f3f4f6; --muted: #9ca3af; }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px 16px 48px; }
-    .wrap { max-width: 680px; margin: 0 auto; }
-    .badge { display: inline-block; background: rgba(16,185,129,0.15); color: var(--accent); border: 1px solid rgba(16,185,129,0.4); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.4px; }
-    h1 { font-size: 28px; line-height: 1.25; margin: 14px 0 10px; }
-    p.lead { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
-    .card h2 { font-size: 18px; margin: 0 0 12px; color: #fff; }
-    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
-    input { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid #374151; background: #0f172a; color: #fff; font-size: 15px; }
-    .res-box { margin-top: 16px; padding: 14px; border-radius: 10px; background: #0f172a; border-left: 4px solid var(--accent); font-size: 14px; }
-    .btn { display: block; width: 100%; text-align: center; background: var(--accent); color: #052e16; font-weight: 700; text-decoration: none; padding: 14px; border-radius: 10px; font-size: 15px; margin-top: 16px; }
-    ul.feat { padding-left: 18px; margin: 0; color: #d1d5db; font-size: 14px; }
-    ul.feat li { margin-bottom: 8px; }
-    footer { text-align: center; color: #6b7280; font-size: 12px; margin-top: 28px; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    @keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .animate-pulse-soft { animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    .grid > *, .flex > * { min-width: 0; }
+    img, svg, canvas, video { max-width: 100%; }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <span class="badge">JAKARTA AI NATIVE • SENTINEL AI</span>
-    <h1>Tutup Kebocoran Bahan Baku & Pantau Laba F&B Secara Real-Time</h1>
-    <p class="lead">Asisten AI operasional berbasis Telegram untuk pemilik UMKM dan bisnis kuliner multi-cabang. Audit laporan kasir CSV/Excel/PDF, hitung HPP, dan deteksi pemborosan dalam hitungan detik.</p>
+<body class="overflow-x-hidden bg-slate-50 text-slate-900 antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
-    <div class="card">
-      <h2>Simulasi Cepat Kesehatan HPP Outlet Anda</h2>
-      <label>Omzet Kotor Bulanan (Rp)</label>
-      <input type="number" id="omzet" value="65000000" oninput="hitung()" />
-      <label>Total Belanja Bahan Baku / COGS (Rp)</label>
-      <input type="number" id="bahan" value="26500000" oninput="hitung()" />
-      <label>Biaya Operasional & Gaji (Rp)</label>
-      <input type="number" id="opex" value="19000000" oninput="hitung()" />
-      <div class="res-box" id="hasil"></div>
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 font-extrabold tracking-tight text-slate-900">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-emerald-400">
+          <i data-lucide="shield-check" class="h-5 w-5"></i>
+        </span>
+        <span class="text-lg">Jakarta <span class="text-emerald-600">AI Native</span></span>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+        <a href="#masalah" class="transition hover:text-slate-900">Masalah UMKM</a>
+        <a href="#ai-coach" class="transition hover:text-slate-900">Demo Sentinel AI</a>
+        <a href="#peran" class="transition hover:text-slate-900">Segmen &amp; Peran</a>
+        <a href="#cara-kerja" class="transition hover:text-slate-900">Paket &amp; Aktivasi</a>
+        <a href="#faq" class="transition hover:text-slate-900">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" data-open-blueprint class="hidden rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 sm:inline-flex sm:items-center sm:gap-2">
+          <span>Daftar Pilot Gratis</span>
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu" class="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 md:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
     </div>
 
-    <div class="card">
-      <h2>Kapabilitas Utama Sentinel AI</h2>
-      <ul class="feat">
-        <li><strong>Audit Dokumen Otomatis:</strong> Unggah laporan kasir (CSV, Excel, PDF) dan temukan pos belanja yang membengkak.</li>
-        <li><strong>Kalkulator HPP & Titik Impas (BEP):</strong> Validasi margin kotor setiap menu sebelum promo dijalankan.</li>
-        <li><strong>Memori SOP & Harga Bahan:</strong> Simpan standar resep dan harga supplier agar tim operasional tetap patuh.</li>
-      </ul>
-      <a class="btn" href="https://t.me/Jakarta_AiNativebot?start=konsultasi" target="_blank">Coba Langsung Sentinel AI di Telegram →</a>
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-700">
+        <a href="#masalah" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-100">Masalah UMKM</a>
+        <a href="#ai-coach" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-100">Demo Sentinel AI</a>
+        <a href="#peran" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-100">Segmen &amp; Peran</a>
+        <a href="#cara-kerja" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-100">Paket &amp; Aktivasi</a>
+        <a href="#faq" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-100">FAQ</a>
+        <button type="button" data-open-blueprint class="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white">
+          <span>Daftar Pilot Audit Gratis</span>
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-white">
+    <div class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
+      <div class="min-w-0 lg:col-span-6">
+        <div class="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
+          <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse-soft"></span>
+          Human-AI Collaboration &amp; Agentic Workflow · Sentinel AI
+        </div>
+        <h1 class="text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-5xl">
+          Asisten Kasir Chat &amp; Pengendali HPP Otomatis di WhatsApp &amp; Telegram
+        </h1>
+        <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
+          Tanpa install aplikasi kasir baru. Kasir cukup ketik transaksi, kirim <em>voice note</em>, atau foto struk belanja di grup—langsung terbit struk digital <strong class="text-white">#SNT-XXXX</strong>, alarm kebocoran HPP (&gt;35%), dan sinkron <em>real-time</em> ke Google Sheets milik usaha Anda sendiri.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <button type="button" data-open-blueprint class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-base font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400">
+            <span>Aktifkan Pilot Audit (15 Menit)</span>
+            <i data-lucide="sparkles" class="h-5 w-5"></i>
+          </button>
+          <a href="#ai-coach" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/60 px-5 py-3.5 text-sm font-semibold text-slate-200 transition hover:bg-slate-800">
+            <i data-lucide="message-square" class="h-4 w-4 text-emerald-400"></i>
+            <span>Coba Demo @Jakarta_AiNativebot</span>
+          </a>
+        </div>
+        <p class="mt-3 text-xs text-slate-400">Data 100% terisolasi per klien (Kepatuhan UU PDP) · Terhubung ke Moka, Majoo, Qasir &amp; Pawoon via Jembatan POS.</p>
+      </div>
+
+      <!-- Live Illustration Card (Grounded Case Study: Kedai Kopi Nusantara - Batam) -->
+      <div class="min-w-0 lg:col-span-6">
+        <div class="rounded-2xl border border-slate-700/80 bg-slate-800/90 p-5 shadow-2xl sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-4">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-emerald-400">Simulasi Kasus Nyata · Kedai Kopi Nusantara (Batam)</p>
+              <h2 id="hero-date-label" class="text-base font-bold text-white">Deteksi Kebocoran HPP Bulanan</h2>
+            </div>
+            <div class="inline-flex rounded-lg bg-slate-900 p-1 text-xs font-semibold">
+              <button id="btn-period-today" type="button" class="rounded-md bg-emerald-500 px-3 py-1.5 text-slate-950 transition">Simulasi HPP</button>
+              <button id="btn-period-yesterday" type="button" class="rounded-md px-3 py-1.5 text-slate-300 transition hover:text-white">Log Harian</button>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl bg-slate-900/80 p-3.5">
+              <p id="hero-label-1" class="text-xs text-slate-400">Omzet Kotor / Bln</p>
+              <p id="hero-omzet" class="mt-1 text-base font-bold text-white sm:text-xl">Rp65.000.000</p>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 p-3.5">
+              <p id="hero-label-2" class="text-xs text-slate-400">Belanja Bahan (COGS)</p>
+              <p id="hero-biaya" class="mt-1 text-base font-bold text-rose-300 sm:text-xl">Rp26.500.000</p>
+            </div>
+            <div class="col-span-2 rounded-xl bg-slate-900/80 p-3.5 sm:col-span-1">
+              <p id="hero-label-3" class="text-xs text-slate-400">Potensi Hemat (32%)</p>
+              <p id="hero-margin" class="mt-1 text-base font-bold text-emerald-400 sm:text-xl">Rp5.700.000</p>
+              <p id="hero-margin-pct" class="text-xs font-semibold text-amber-300">Rasio Saat Ini: 40,8%</p>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-xl bg-slate-900/70 p-3.5">
+            <div class="mb-2 flex items-center justify-between text-xs">
+              <span id="hero-chart-title" class="font-medium text-slate-300">Perbandingan Rasio HPP (%)</span>
+              <span id="hero-status-badge" class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 px-2.5 py-0.5 font-semibold text-rose-300">
+                Alarm Bocor (&gt; 35%)
+              </span>
+            </div>
+            <div class="relative h-40 w-full">
+              <canvas id="heroChart"></canvas>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5">
+            <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-slate-950">
+              <i data-lucide="bot" class="h-4 w-4"></i>
+            </div>
+            <div class="text-xs sm:text-sm">
+              <p class="font-semibold text-emerald-300">Sentinel AI · Alarm Margin &amp; Rekap Sheets</p>
+              <p id="hero-coach-alert" class="mt-0.5 text-slate-200">Rasio COGS 40,8% melewati batas aman 35%. Menekan waste &amp; takaran ke target 32% berpotensi menghemat Rp5.700.000/bulan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Problem & Agitation -->
+  <section id="masalah" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-sm font-bold uppercase tracking-wider text-emerald-600">Tantangan UMKM di Lapangan</p>
+      <h2 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">Omzet terlihat ramai, tapi akhir bulan uangnya habis entah ke mana.</h2>
+      <p class="mt-4 text-base text-slate-600">
+        Penyebabnya sederhana: catatan belanja bahan baku, kasbon, dan bon kertas masih tercecer, sementara aplikasi kasir konvensional sering terasa rumit bagi staf di lapangan.
+      </p>
     </div>
 
-    <footer>© 2026 Jakarta AI Native • Human-AI Collaboration for SMEs</footer>
+    <div class="mt-10 grid gap-5 sm:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+          <i data-lucide="trending-down" class="h-5 w-5"></i>
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-slate-900">Margin Tergerus &amp; HPP Bocor</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Harga bahan baku naik tanpa kontrol belanja rapi. Selisih kas shift dan <em>waste</em> bahan luput tercatat hingga margin terpotong diam-diam.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+          <i data-lucide="smartphone" class="h-5 w-5"></i>
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-slate-900">Kasir Takut Salah Pencet</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Banyak pemilik usaha maupun kasir berhenti memakai software ERP/POS mahal di tengah jalan karena kurva belajarnya berat dan membebani perangkat.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+          <i data-lucide="file-spreadsheet" class="h-5 w-5"></i>
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-slate-900">Bon Kertas &amp; Rekap Tercecer</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Nota belanja pasar dan laporan shift menumpuk di chat grup tanpa kode akun COA, Laba Rugi, maupun Neraca yang bisa langsung diaudit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 4 Kapabilitas Utama Sentinel AI -->
+  <section class="bg-slate-900 py-16 text-white">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="text-sm font-bold uppercase tracking-wider text-emerald-400">Pendekatan Blue Ocean · Zero-App POS</p>
+          <h2 class="mt-2 text-2xl font-extrabold sm:text-4xl">Pakai alat yang sudah ada di HP tim Anda setiap hari.</h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-300">
+            Sentinel AI bekerja langsung di grup <strong>WhatsApp</strong> dan <strong>Telegram (@Jakarta_AiNativebot)</strong> dengan paritas penuh: mendukung teks, foto struk, <em>voice note</em>, audio MP3, hingga video—tersinkron otomatis ke Google Sheets usaha Anda.
+          </p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div class="rounded-2xl border border-slate-700 bg-slate-800/80 p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">01 · AI Vision &amp; Chat</p>
+            <h3 class="mt-1.5 text-base font-bold text-white">Rekap Kasir &amp; Sheets Sync</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-300">Foto bon belanja atau ketik transaksi langsung menjadi struk digital <code>#SNT-XXXX</code> dan masuk ke Google Sheets dengan kode akun COA.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-700 bg-slate-800/80 p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">02 · Kontrol Margin</p>
+            <h3 class="mt-1.5 text-base font-bold text-white">Kalkulator HPP, BEP &amp; Audit</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-300">Perintah <code>/hpp</code>, <code>/bep</code>, dan <code>/audit</code> memvalidasi margin kotor sebelum promo dijalankan serta memberi alarm jika belanja &gt;35%.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-700 bg-slate-800/80 p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">03 · Jembatan POS &amp; 4-Tab</p>
+            <h3 class="mt-1.5 text-base font-bold text-white">Laporan Keuangan Seimbang</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-300">Impor CSV dari Moka/Majoo/Qasir/Pawoon, lalu cetak 4-Tab: Jurnal COA, Laba Rugi, Arus Kas, dan Neraca seimbang.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-700 bg-slate-800/80 p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">04 · Kepatuhan UU PDP</p>
+            <h3 class="mt-1.5 text-base font-bold text-white">Isolasi Data &amp; Memori SOP</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-300">Setiap klien memiliki ruang data &amp; Google Sheets terpisah 100%, lengkap dengan <code>/set_sop</code> dan <code>/unduh_rekap</code> mandiri.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive Sentinel AI Simulator -->
+  <section id="ai-coach" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-sm font-bold uppercase tracking-wider text-emerald-600">Simulasi Interaktif · Mode Kasir Chat &amp; Audit</p>
+      <h2 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">Coba perintah nyata Sentinel AI langsung di sini.</h2>
+      <p class="mt-3 text-base text-slate-600">Klik contoh perintah kasir/owner di bawah atau ketik transaksi Anda sendiri untuk melihat respons instan sistem.</p>
+    </div>
+
+    <div class="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
+      <div class="flex items-center justify-between border-b border-slate-200 bg-slate-900 px-5 py-4 text-white">
+        <div class="flex items-center gap-3">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-slate-950">
+            <i data-lucide="bot" class="h-5 w-5"></i>
+          </div>
+          <div>
+            <p class="text-sm font-bold">Sentinel AI (@Jakarta_AiNativebot)</p>
+            <p class="text-xs text-emerald-400">Paritas WA &amp; Telegram · Tersinkron ke Google Sheets</p>
+          </div>
+        </div>
+        <button id="btn-reset-chat" type="button" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800">Reset Chat</button>
+      </div>
+
+      <!-- Preset Chips -->
+      <div class="flex flex-wrap gap-2 border-b border-slate-100 bg-slate-50 px-5 py-3">
+        <button type="button" data-coach-q="jual 2 kopi susu @18rb, 1 croissant 27rb QRIS" class="coach-chip rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700">
+          jual 2 kopi susu @18rb, 1 croissant 27rb QRIS
+        </button>
+        <button type="button" data-coach-q="beli susu uht 120rb" class="coach-chip rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700">
+          beli susu uht 120rb
+        </button>
+        <button type="button" data-coach-q="/audit Kedai Kopi Nusantara" class="coach-chip rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700">
+          /audit Kedai Kopi Nusantara
+        </button>
+        <button type="button" data-coach-q="laporan" class="coach-chip rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700">
+          laporan (4-Tab Keuangan)
+        </button>
+      </div>
+
+      <!-- Chat Log -->
+      <div id="coach-chat-log" class="flex max-h-80 min-h-[230px] flex-col gap-3 overflow-y-auto p-5 text-sm">
+        <div class="flex items-start gap-3">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+            <i data-lucide="bot" class="h-4 w-4"></i>
+          </span>
+          <div class="rounded-2xl rounded-tl-none bg-slate-100 px-4 py-3 text-slate-800">
+            Selamat datang di Grup Demo Sentinel AI! Cukup ketik transaksi seperti <em>"jual 2 kopi susu @20rb"</em>, <em>"beli susu uht 120rb"</em>, <em>"tutup shift"</em>, atau <em>"laporan"</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <form id="coach-form" class="flex gap-2 border-t border-slate-200 bg-white p-3.5">
+        <input id="coach-input" type="text" placeholder="Ketik transaksi atau perintah (jual..., beli..., tutup shift, laporan)..." class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20" />
+        <button type="submit" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800">
+          <span>Kirim</span>
+          <i data-lucide="send" class="h-4 w-4"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. Role & Segment Switcher -->
+  <section id="peran" class="bg-slate-100 py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-sm font-bold uppercase tracking-wider text-emerald-600">Otomatis Menyesuaikan Skala Usaha</p>
+        <h2 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">Dari Kasir Chat Mikro hingga Laporan PSAK 4-Tab.</h2>
+      </div>
+
+      <!-- Role Tabs -->
+      <div class="mt-8 flex flex-wrap justify-center gap-2" role="tablist">
+        <button type="button" data-role="staf" class="role-tab rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition">Kasir / Staf (Chat)</button>
+        <button type="button" data-role="mikro" class="role-tab rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">Segmen Mikro</button>
+        <button type="button" data-role="umkm" class="role-tab rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">Segmen UMKM (HPP)</button>
+        <button type="button" data-role="mature" class="role-tab rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">Mature (PSAK &amp; 4-Tab)</button>
+      </div>
+
+      <!-- Role Content Panel -->
+      <div id="role-panel" class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"></div>
+    </div>
+  </section>
+
+  <!-- 6 & 7. Skema Layanan 3-Tier & Aktivasi 15 Menit -->
+  <section id="cara-kerja" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-bold uppercase tracking-wider text-emerald-600">Skema Layanan Bertahap</p>
+      <h2 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">Mulai dari Pilot Audit ringan sebelum komitmen penuh.</h2>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-6 shadow-sm">
+        <span class="inline-flex rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white">Beta Tester</span>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">Studi Kasus Nyata</h3>
+        <p class="mt-1 text-2xl font-extrabold text-emerald-700">Rp 0 <span class="text-xs font-medium text-slate-600">/ 1–2 minggu</span></p>
+        <p class="mt-2.5 text-xs leading-relaxed text-slate-600">Validasi akurasi ekstraksi OCR struk, setup grup privat &amp; Google Sheets terisolasi untuk 1 usaha terpilih.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <span class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800">Tier 1 · Pilot Audit</span>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">Audit Margin &amp; Kas</h3>
+        <p class="mt-1 text-sm font-bold text-slate-900">Mikro: <span class="text-emerald-700">Rp0 – Rp500rb</span></p>
+        <p class="text-sm font-bold text-slate-900">Menengah: <span class="text-emerald-700">Rp1jt – Rp2,5jt</span></p>
+        <p class="mt-2.5 text-xs leading-relaxed text-slate-600">Pemetaan kas/stok 1–2 minggu, audit file harian, dan deteksi kebocoran HPP.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <span class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800">Tier 2 · Pendampingan</span>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">Otomatisasi Bulanan</h3>
+        <p class="mt-1 text-sm font-bold text-slate-900">Mikro: <span class="text-emerald-700">Rp350rb – Rp900rb/bln</span></p>
+        <p class="text-sm font-bold text-slate-900">Menengah: <span class="text-emerald-700">Rp1,5jt – Rp3,5jt/bln</span></p>
+        <p class="mt-2.5 text-xs leading-relaxed text-slate-600">Rekap struk foto/voice note, sync Google Sheets 24/7, dan evaluasi margin bulanan.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <span class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800">Tier 3 · Kustomisasi</span>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">Alur Kerja Kustom</h3>
+        <p class="mt-1 text-sm font-bold text-slate-900">Mikro: <span class="text-emerald-700">Rp750rb – Rp1,5jt</span></p>
+        <p class="text-sm font-bold text-slate-900">Menengah: <span class="text-emerald-700">Rp3jt – Rp7,5jt+</span></p>
+        <p class="mt-2.5 text-xs leading-relaxed text-slate-600">Integrasi Jembatan POS, SOP khusus tim, dan laporan keuangan 4-Tab terstandar.</p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+        <p class="text-xs font-bold text-emerald-700">Menit 0–5 · Tahap 0</p>
+        <h4 class="mt-1 text-base font-bold text-slate-900">Siapkan 4 Data Ringan</h4>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-600">Identitas struk &amp; pajak (PB1/non-pajak), foto menu/info POS, 1 grup WA/Telegram, dan 1 Gmail usaha.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+        <p class="text-xs font-bold text-emerald-700">Menit 5–15 · Tahap 1</p>
+        <h4 class="mt-1 text-base font-bold text-slate-900">Setup Ruang Data Terisolasi</h4>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-600">Pembuatan Google Sheets <em>[Sentinel AI] Rekap Kasir</em> terpisah 100% milik Anda (UU PDP).</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+        <p class="text-xs font-bold text-emerald-700">3 Menit Uji Coba · Tahap 2</p>
+        <h4 class="mt-1 text-base font-bold text-slate-900">Langsung Jalan di Grup</h4>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-600">Tes pemasukan, foto bon pengeluaran, dan <code>tutup shift</code> langsung bersama kasir &amp; pemilik.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ Accordion -->
+  <section id="faq" class="bg-slate-100 py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="text-center text-2xl font-extrabold text-slate-900 sm:text-3xl">Pertanyaan yang Sering Ditanyakan</h2>
+      <div class="mt-8 space-y-3" id="faq-list">
+        <div class="faq-item rounded-2xl border border-slate-200 bg-white">
+          <button type="button" class="faq-toggle flex w-full items-center justify-between px-5 py-4 text-left text-sm font-bold text-slate-900 sm:text-base">
+            <span>Kalau usaha saya sudah pakai Moka, Majoo, Qasir, atau Pawoon bagaimana?</span>
+            <i data-lucide="chevron-down" class="faq-icon h-5 w-5 text-slate-500 transition-transform"></i>
+          </button>
+          <div class="faq-body hidden border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-600">
+            Tidak perlu mengganti mesin kasir Anda. Sentinel AI dilengkapi <strong>Jembatan POS</strong> (<code>pos_bridge.py</code>) untuk mengimpor ekspor CSV penjualan harian Anda, lalu menyandingkannya dengan belanja dapur via chat agar rasio HPP langsung terpantau.
+          </div>
+        </div>
+        <div class="faq-item rounded-2xl border border-slate-200 bg-white">
+          <button type="button" class="faq-toggle flex w-full items-center justify-between px-5 py-4 text-left text-sm font-bold text-slate-900 sm:text-base">
+            <span>Apakah data keuangan saya aman dan tercampur dengan klien lain?</span>
+            <i data-lucide="chevron-down" class="faq-icon h-5 w-5 text-slate-500 transition-transform"></i>
+          </button>
+          <div class="faq-body hidden border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-600">
+            Dijamin terpisah 100% (Kepatuhan UU PDP). Setiap klien mendapat container data, ID grup terkunci, webhook khusus, dan Google Sheets yang tersimpan langsung di akun Google Drive milik pemilik usaha sendiri.
+          </div>
+        </div>
+        <div class="faq-item rounded-2xl border border-slate-200 bg-white">
+          <button type="button" class="faq-toggle flex w-full items-center justify-between px-5 py-4 text-left text-sm font-bold text-slate-900 sm:text-base">
+            <span>Bagaimana kalau kasir salah ketik atau salah ucap di voice note?</span>
+            <i data-lucide="chevron-down" class="faq-icon h-5 w-5 text-slate-500 transition-transform"></i>
+          </button>
+          <div class="faq-body hidden border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-600">
+            Sistem tidak menghapus data secara diam-diam. Koreksi dilakukan lewat mekanisme pembatalan dan jurnal koreksi berbasis nomor struk <code>#SNT-XXXX</code> sehingga jejak audit keuangannya tetap aman.
+          </div>
+        </div>
+        <div class="faq-item rounded-2xl border border-slate-200 bg-white">
+          <button type="button" class="faq-toggle flex w-full items-center justify-between px-5 py-4 text-left text-sm font-bold text-slate-900 sm:text-base">
+            <span>Berapa lama waktu aktivasi sampai bisa dipakai tim?</span>
+            <i data-lucide="chevron-down" class="faq-icon h-5 w-5 text-slate-500 transition-transform"></i>
+          </button>
+          <div class="faq-body hidden border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-600">
+            Aktivasi awal hanya butuh ±15 menit setelah 4 data ringan siap. Program Pilot Audit berjalan 1–2 minggu agar tim terbiasa dan dampak penghematan HPP langsung terlihat.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Final CTA -->
+  <section class="bg-slate-950 py-16 text-center text-white">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="text-2xl font-extrabold sm:text-4xl">Hentikan kebocoran kas tanpa harus membeli software ERP mahal.</h2>
+      <p class="mt-4 text-base text-slate-300">Siapkan 4 data ringan usaha Anda, atau langsung uji bot Telegram resmi kami di <code>@Jakarta_AiNativebot</code>.</p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <button type="button" data-open-blueprint class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 py-4 text-base font-bold text-slate-950 shadow-lg transition hover:bg-emerald-400">
+          <span>Buat Draf Onboarding (15 Menit)</span>
+          <i data-lucide="arrow-right" class="h-5 w-5"></i>
+        </button>
+        <a href="https://t.me/Jakarta_AiNativebot?start=konsultasi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-6 py-4 text-sm font-semibold text-white transition hover:bg-slate-800">
+          <i data-lucide="send" class="h-4 w-4 text-sky-400"></i>
+          <span>Telegram @Jakarta_AiNativebot</span>
+        </a>
+        <a href="https://wa.me/6281290797251?text=Halo%20Jakarta%20AI%20Native%2C%20saya%20ingin%20konsultasi%20Pilot%20Audit%20Sentinel%20AI%20untuk%20usaha%20saya." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/60 px-6 py-4 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-900/60">
+          <i data-lucide="message-circle" class="h-4 w-4 text-emerald-400"></i>
+          <span>Chat via WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Footer Hak Cipta, Lisensi Pakai & Kepatuhan UU PDP -->
+  <footer class="border-t border-slate-800 bg-slate-950 py-10 text-slate-400">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div>
+          <p class="text-sm font-bold text-white">Jakarta <span class="text-emerald-400">AI Native</span> · Sentinel AI</p>
+          <p class="mt-2 text-xs leading-relaxed">
+            © 2026 Jakarta AI Native. Seluruh hak cipta atas desain, arsitektur sistem, alur kerja, dan materi layanan dilindungi berdasarkan UU No. 28 Tahun 2014 tentang Hak Cipta.
+          </p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Ketentuan Lisensi Pakai</p>
+          <p class="mt-2 text-xs leading-relaxed">
+            Klien memperoleh hak pakai operasional untuk kebutuhan internal usaha serta kepemilikan penuh atas data keuangannya. Dilarang menggandakan, menjual ulang, atau mengklaim ulang sistem inti tanpa izin tertulis.
+          </p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Isolasi Data &amp; UU PDP</p>
+          <p class="mt-2 text-xs leading-relaxed">
+            Seluruh transaksi diproses pada ruang grup chat dan Google Sheets terisolasi per klien sesuai prinsip pelindungan data pribadi (UU No. 27 Tahun 2022).
+          </p>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-col items-start justify-between gap-2 border-t border-slate-800/80 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <span>Batam &amp; Jakarta, Indonesia · jakarta-ai-native.github.io</span>
+        <span>WA Bisnis: 6281290797251 · Telegram: @Jakarta_AiNativebot</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Onboarding / Blueprint Modal (Grounded in SOP Onboarding Tahap 0-1) -->
+  <div id="blueprint-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
+    <div class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Generator Onboarding Sentinel AI (15 Menit)</h3>
+          <p class="text-xs text-slate-500">Berdasarkan SOP Tahap 0–1 Jakarta AI Native (Kepatuhan Isolasi Data UU PDP).</p>
+        </div>
+        <button id="close-blueprint-modal" type="button" aria-label="Tutup modal" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <form id="blueprint-form" class="mt-4 space-y-4">
+        <div>
+          <label for="bp-nama" class="block text-xs font-semibold text-slate-700">Nama Usaha &amp; Cabang</label>
+          <input id="bp-nama" type="text" required placeholder="Contoh: Kedai Kopi Nusantara — Batam" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500" />
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label for="bp-industri" class="block text-xs font-semibold text-slate-700">Segmen Skala Usaha</label>
+            <select id="bp-industri" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500">
+              <option value="mikro">Mikro (Kas Sederhana)</option>
+              <option value="umkm" selected>UMKM (SAK EMKM + Alarm HPP &gt;35%)</option>
+              <option value="mature">Mature (PSAK / PKP + Pajak)</option>
+            </select>
+          </div>
+          <div>
+            <label for="bp-pajak" class="block text-xs font-semibold text-slate-700">Ketentuan Pajak Struk</label>
+            <select id="bp-pajak" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500">
+              <option value="Non-Pajak (0%)">Non-Pajak (0%)</option>
+              <option value="PB1 10%">PB1 10% (F&amp;B)</option>
+              <option value="PPN 11%">PPN 11% (PKP)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="bp-pos" class="block text-xs font-semibold text-slate-700">Jalur Kasir Saat Ini</label>
+          <select id="bp-pos" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500">
+            <option value="Jalur A: Mode Kasir Chat (Zero-App via WA/Telegram)">Belum pakai POS — Jalur A (Mode Kasir Chat)</option>
+            <option value="Jalur B: Jembatan POS (Moka / Majoo / Qasir / Pawoon)">Sudah pakai Moka / Majoo / Qasir — Jalur B (Jembatan POS)</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-700">
+          Buat Konfigurasi &amp; Rencana Pilot
+        </button>
+      </form>
+
+      <!-- Generated Output -->
+      <div id="blueprint-result" class="mt-5 hidden rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm">
+        <div class="flex items-center justify-between">
+          <h4 class="font-bold text-emerald-900">Konfigurasi Siap Aktivasi!</h4>
+          <button id="btn-copy-bp" type="button" class="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-emerald-700 shadow-sm hover:bg-emerald-100">
+            <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+            <span>Salin</span>
+          </button>
+        </div>
+        <div id="blueprint-result-body" class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700"></div>
+        <div class="mt-3 grid gap-2 sm:grid-cols-2">
+          <a id="btn-send-tg" href="https://t.me/Jakarta_AiNativebot?start=konsultasi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-sky-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-sky-700">
+            <i data-lucide="send" class="h-3.5 w-3.5"></i>
+            <span>Kirim ke Telegram</span>
+          </a>
+          <a id="btn-send-wa" href="https://wa.me/6281290797251" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-700">
+            <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+            <span>Kirim ke WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
   </div>
 
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-lg"></div>
+
   <script>
-    function fmt(n) { return "Rp " + Math.round(n).toLocaleString("id-ID"); }
-    function hitung() {
-      const o = parseFloat(document.getElementById("omzet").value) || 0;
-      const b = parseFloat(document.getElementById("bahan").value) || 0;
-      const x = parseFloat(document.getElementById("opex").value) || 0;
-      if (o <= 0) return;
-      const hpp = (b / o) * 100;
-      const net = o - b - x;
-      const netPct = (net / o) * 100;
-      const hemat = Math.max(0, b - (o * 0.32));
-      const status = hpp <= 35 ? "🟢 IDEAL (≤ 35%)" : "🔴 BOCOR (> 35%)";
-      document.getElementById("hasil").innerHTML =
-        `<strong>Rasio HPP:</strong> ${hpp.toFixed(1)}% — <strong>${status}</strong><br>` +
-        `<strong>Laba Bersih:</strong> ${fmt(net)} (${netPct.toFixed(1)}%)<br>` +
-        `<strong>Potensi Penghematan (Target 32%):</strong> ${fmt(hemat)}/bulan`;
+    lucide.createIcons();
+
+    // 1. Mobile Menu
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Hero Live Illustration (Grounded: Kedai Kopi Nusantara - Batam & Rekap Kasir Sentinel)
+    const heroData = {
+      today: {
+        dateLabel: 'Deteksi Kebocoran HPP Bulanan',
+        l1: 'Omzet Kotor / Bln',
+        omzet: 'Rp65.000.000',
+        l2: 'Belanja Bahan (COGS)',
+        biaya: 'Rp26.500.000',
+        l3: 'Potensi Hemat (32%)',
+        margin: 'Rp5.700.000',
+        pct: 'Rasio Saat Ini: 40,8%',
+        chartTitle: 'Perbandingan Rasio HPP (%)',
+        status: 'Alarm Bocor (> 35%)',
+        statusClass: 'bg-rose-500/20 text-rose-300',
+        alert: 'Rasio COGS 40,8% melewati batas aman 35%. Menekan waste & takaran ke target 32% berpotensi menghemat Rp5.700.000/bulan.',
+        labels: ['Aktual (Bocor)', 'Batas Aman', 'Target Ideal'],
+        chart: [40.8, 35.0, 32.0],
+        colors: ['#fb7185', '#fbbf24', '#10b981']
+      },
+      yesterday: {
+        dateLabel: 'Log Transaksi Harian · 9 Des 2026',
+        l1: 'Uji Struk Harian',
+        omzet: 'Rp145.000',
+        l2: 'Belanja Susu UHT',
+        biaya: 'Rp120.000',
+        l3: 'Penjualan Kopi Susu',
+        margin: 'Rp40.000',
+        pct: '#SNT-20261209-001',
+        chartTitle: 'Nominal Entri Demo (Ribu Rp)',
+        status: 'Tersinkron Google Sheets',
+        statusClass: 'bg-emerald-500/20 text-emerald-300',
+        alert: 'Struk 2x Kopi Susu, 3x Americano, 2x Croissant (Rp145.000) & belanja Susu UHT (Rp120.000) tercatat otomatis dengan kode COA.',
+        labels: ['Struk Demo', 'Belanja UHT', 'Kopi Susu 2x'],
+        chart: [145, 120, 40],
+        colors: ['#10b981', '#fb7185', '#38bdf8']
+      }
+    };
+
+    const ctx = document.getElementById('heroChart').getContext('2d');
+    const heroChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: heroData.today.labels,
+        datasets: [{
+          label: 'Nilai',
+          data: heroData.today.chart,
+          backgroundColor: heroData.today.colors,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 11 } } },
+          y: { grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#94a3b8', font: { size: 11 } } }
+        }
+      }
+    });
+
+    const btnToday = document.getElementById('btn-period-today');
+    const btnYesterday = document.getElementById('btn-period-yesterday');
+    function setHeroPeriod(key) {
+      const d = heroData[key];
+      document.getElementById('hero-date-label').textContent = d.dateLabel;
+      document.getElementById('hero-label-1').textContent = d.l1;
+      document.getElementById('hero-omzet').textContent = d.omzet;
+      document.getElementById('hero-label-2').textContent = d.l2;
+      document.getElementById('hero-biaya').textContent = d.biaya;
+      document.getElementById('hero-label-3').textContent = d.l3;
+      document.getElementById('hero-margin').textContent = d.margin;
+      document.getElementById('hero-margin-pct').textContent = d.pct;
+      document.getElementById('hero-chart-title').textContent = d.chartTitle;
+      document.getElementById('hero-coach-alert').textContent = d.alert;
+
+      const badge = document.getElementById('hero-status-badge');
+      badge.className = 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-semibold ' + d.statusClass;
+      badge.textContent = d.status;
+
+      heroChart.data.labels = d.labels;
+      heroChart.data.datasets[0].data = d.chart;
+      heroChart.data.datasets[0].backgroundColor = d.colors;
+      heroChart.update();
+
+      if (key === 'today') {
+        btnToday.className = 'rounded-md bg-emerald-500 px-3 py-1.5 text-slate-950 transition';
+        btnYesterday.className = 'rounded-md px-3 py-1.5 text-slate-300 transition hover:text-white';
+      } else {
+        btnYesterday.className = 'rounded-md bg-emerald-500 px-3 py-1.5 text-slate-950 transition';
+        btnToday.className = 'rounded-md px-3 py-1.5 text-slate-300 transition hover:text-white';
+      }
     }
-    hitung();
+    btnToday.addEventListener('click', () => setHeroPeriod('today'));
+    btnYesterday.addEventListener('click', () => setHeroPeriod('yesterday'));
+
+    // 3. Interactive Sentinel AI Simulator
+    const coachAnswers = {
+      'jual 2 kopi susu @18rb, 1 croissant 27rb QRIS': 'Struk Digital #SNT-20261210-001 terbit! Total Pemasukan: Rp63.000 (QRIS). Tersinkron ke Google Sheets [Rekap Kasir Sentinel] pada Akun COA 4100-Penjualan.',
+      'beli susu uht 120rb': 'Pengeluaran Rp120.000 (Susu UHT) dicatat ke Akun COA 5100-HPP/Bahan & Google Sheets. Peringatan: Pantau total belanja bahan baku hari ini agar rasio HPP tetap di bawah batas 35%.',
+      '/audit Kedai Kopi Nusantara': 'Audit HPP Kedai Kopi Nusantara: Omzet Rp65.000.000 | COGS Rp26.500.000 (40,8% — Status: BOCOR >35%). Rekomendasi: Tekan waste & cek takaran resep menuju 32% untuk menghemat Rp5.700.000/bulan.',
+      'laporan': 'Laporan Keuangan 4-Tab siap diunduh (/unduh_rekap): 1_Jurnal_COA, 2_Laba_Rugi, 3_Arus_Kas, dan 4_Neraca (Status: SEIMBANG — Aset = Kewajiban + Ekuitas).'
+    };
+
+    const chatLog = document.getElementById('coach-chat-log');
+    const coachForm = document.getElementById('coach-form');
+    const coachInput = document.getElementById('coach-input');
+
+    function getCoachReply(question) {
+      if (coachAnswers[question]) return coachAnswers[question];
+      const q = question.toLowerCase();
+      if (q.includes('jual')) {
+        return 'Transaksi penjualan dicatat! Struk digital #SNT-20261210-002 diterbitkan dan disinkronkan ke Google Sheets pada pos 4100-Penjualan.';
+      }
+      if (q.includes('beli') || q.includes('belanja')) {
+        return 'Pengeluaran bahan baku dicatat ke pos 5100-HPP/Bahan dan Google Sheets. Alarm HPP otomatis aktif jika total COGS melewati 35%.';
+      }
+      if (q.includes('tutup shift')) {
+        return 'Rekap Tutup Shift: Pemasukan tercatat rapi, belanja bahan terpisah di COA 5100, dan saldo kas bersih sudah disinkronkan ke Google Sheets pemilik.';
+      }
+      if (q.includes('hpp') || q.includes('audit') || q.includes('bocor')) {
+        return coachAnswers['/audit Kedai Kopi Nusantara'];
+      }
+      if (q.includes('laporan') || q.includes('neraca')) {
+        return coachAnswers['laporan'];
+      }
+      return 'Perintah diterima oleh Sentinel AI. Anda dapat mencoba perintah: "jual 2 kopi susu @20rb", "beli susu uht 120rb", "tutup shift", "/audit", atau "laporan".';
+    }
+
+    function appendMessage(text, isUser) {
+      const wrap = document.createElement('div');
+      wrap.className = isUser ? 'flex justify-end' : 'flex items-start gap-3';
+      if (isUser) {
+        const bubble = document.createElement('div');
+        bubble.className = 'max-w-[85%] rounded-2xl rounded-tr-none bg-slate-900 px-4 py-2.5 text-white';
+        bubble.textContent = text;
+        wrap.appendChild(bubble);
+      } else {
+        const icon = document.createElement('span');
+        icon.className = 'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700';
+        icon.innerHTML = '<i data-lucide="bot" class="h-4 w-4"></i>';
+        const bubble = document.createElement('div');
+        bubble.className = 'max-w-[85%] rounded-2xl rounded-tl-none bg-slate-100 px-4 py-3 text-slate-800';
+        bubble.textContent = text;
+        wrap.appendChild(icon);
+        wrap.appendChild(bubble);
+      }
+      chatLog.appendChild(wrap);
+      lucide.createIcons();
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function sendCoachQuery(q) {
+      const clean = q.trim();
+      if (!clean) return;
+      appendMessage(clean, true);
+      const reply = getCoachReply(clean);
+      setTimeout(() => appendMessage(reply, false), 160);
+    }
+
+    document.querySelectorAll('.coach-chip').forEach((chip) => {
+      chip.addEventListener('click', () => sendCoachQuery(chip.dataset.coachQ));
+    });
+    coachForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendCoachQuery(coachInput.value);
+      coachInput.value = '';
+    });
+    document.getElementById('btn-reset-chat').addEventListener('click', () => {
+      chatLog.innerHTML = '';
+      appendMessage('Selamat datang di Grup Demo Sentinel AI! Cukup ketik transaksi seperti "jual 2 kopi susu @20rb", "beli susu uht 120rb", "tutup shift", atau "laporan".', false);
+    });
+
+    // 4. Role & Segment Switcher (Grounded: Mode Chat, Mikro, UMKM, Mature)
+    const roleState = {
+      active: 'staf',
+      stafTasks: [
+        { id: 1, label: 'Kirim transaksi jual via chat / voice note', done: true },
+        { id: 2, label: 'Foto bon belanja bahan baku (OCR AI Vision)', done: true },
+        { id: 3, label: 'Ketik "tutup shift" sebelum toko tutup', done: false }
+      ],
+      supervisorQueue: [
+        { id: 101, unit: '#SNT-20261209-001 · Kopi Susu 2x', amount: 'Rp40.000 (COA 4100)', status: 'Terverifikasi' },
+        { id: 102, unit: '#SNT-20261209-003 · Belanja Susu UHT', amount: 'Rp120.000 (COA 5100)', status: 'Menunggu' }
+      ]
+    };
+
+    const roleMeta = {
+      staf: {
+        title: 'Kasir / Staf (Mode Chat Zero-App)',
+        quote: 'Cukup chat seperti biasa di grup WA atau Telegram—tanpa takut salah pencet aplikasi baru.',
+        desc: 'Mendukung input teks, foto struk belanja, voice note, audio MP3, hingga video. Jika ada salah ketik, koreksi tercatat aman lewat nomor struk #SNT-XXXX.'
+      },
+      mikro: {
+        title: 'Segmen Mikro (Warung / Gerai Rintisan)',
+        quote: 'Catatan kas harian ringkas & struk digital otomatis tanpa biaya ERP mahal.',
+        desc: 'Dirancang untuk usaha mikro non-PKP (pajak 0%). Setiap transaksi langsung tersimpan rapi ke Google Sheets milik pemilik usaha sendiri.'
+      },
+      umkm: {
+        title: 'Segmen UMKM (Standar SAK EMKM + Alarm HPP)',
+        quote: 'Deteksi dini kebocoran bahan baku sebelum margin habis di akhir bulan.',
+        desc: 'Dilengkapi Alarm HPP >35% serta Jembatan POS (pos_bridge.py) untuk menyambungkan laporan kasir Moka, Majoo, Qasir, atau Pawoon.'
+      },
+      mature: {
+        title: 'Usaha Matang (PSAK / PKP & 4-Tab Keuangan)',
+        quote: 'Pemisahan DPP vs PB1 10% dan laporan keuangan 4-Tab seimbang dalam satu perintah.',
+        desc: 'Ketik "laporan" untuk menghasilkan 1_Jurnal_COA, 2_Laba_Rugi, 3_Arus_Kas, dan 4_Neraca yang seimbang (Aset = Kewajiban + Ekuitas).'
+      }
+    };
+
+    function renderRolePanel() {
+      const r = roleState.active;
+      const meta = roleMeta[r];
+      const panel = document.getElementById('role-panel');
+
+      let interactiveHtml = '';
+      if (r === 'staf') {
+        const doneCount = roleState.stafTasks.filter((t) => t.done).length;
+        interactiveHtml = `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="mb-3 flex items-center justify-between text-xs font-bold text-slate-700">
+              <span>Alur Kerja Harian Kasir di Grup (Klik untuk centang)</span>
+              <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">${doneCount}/${roleState.stafTasks.length} Selesai</span>
+            </div>
+            <div class="space-y-2">
+              ${roleState.stafTasks.map((t) => `
+                <button type="button" data-toggle-task="${t.id}" class="flex w-full items-center gap-3 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-left text-sm transition hover:border-emerald-400">
+                  <span class="flex h-5 w-5 items-center justify-center rounded border ${t.done ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300'}">${t.done ? '✓' : ''}</span>
+                  <span class="${t.done ? 'text-slate-400 line-through' : 'text-slate-800 font-medium'}">${t.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>`;
+      } else if (r === 'mikro') {
+        interactiveHtml = `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p class="mb-3 text-xs font-bold text-slate-700">Antrean Jurnal &amp; Struk #SNT (Klik Cek Status)</p>
+            <div class="space-y-2.5">
+              ${roleState.supervisorQueue.map((q) => `
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3">
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">${q.unit}</p>
+                    <p class="text-xs text-slate-500">${q.amount} · <strong class="${q.status === 'Terverifikasi' ? 'text-emerald-600' : 'text-amber-600'}">${q.status}</strong></p>
+                  </div>
+                  <button type="button" data-verify-id="${q.id}" class="rounded-lg ${q.status === 'Terverifikasi' ? 'bg-slate-100 text-slate-500' : 'bg-emerald-600 text-white hover:bg-emerald-700'} px-3 py-1.5 text-xs font-semibold transition">
+                    ${q.status === 'Terverifikasi' ? 'Tersinkron' : 'Verifikasi'}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      } else if (r === 'umkm') {
+        interactiveHtml = `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p class="mb-3 text-xs font-bold text-slate-700">Simulasi Alarm HPP Outlet (Kedai Kopi Nusantara)</p>
+            <div class="grid gap-2.5 sm:grid-cols-3">
+              <div class="rounded-lg bg-white p-3 border border-slate-200"><p class="text-xs text-slate-500">Omzet Bulanan</p><p class="mt-1 text-base font-bold text-slate-900">Rp65.000.000</p></div>
+              <div class="rounded-lg bg-white p-3 border border-rose-200"><p class="text-xs text-rose-600">COGS (40,8%)</p><p class="mt-1 text-base font-bold text-rose-600">Rp26.500.000</p></div>
+              <div class="rounded-lg bg-white p-3 border border-emerald-200"><p class="text-xs text-emerald-700">Hemat di Target 32%</p><p class="mt-1 text-base font-bold text-emerald-700">Rp5.700.000/bln</p></div>
+            </div>
+          </div>`;
+      } else {
+        interactiveHtml = `
+          <div class="rounded-xl border border-slate-200 bg-slate-900 p-4 text-white">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">Output Perintah "laporan" (4-Tab PSAK/SAK)</p>
+            <div class="mt-3 grid gap-2.5 sm:grid-cols-2">
+              <div class="rounded-lg bg-slate-800 p-3"><p class="text-xs text-slate-400">Tab 1 &amp; 2</p><p class="mt-1 text-sm font-bold text-white">1_Jurnal_COA &amp; 2_Laba_Rugi</p></div>
+              <div class="rounded-lg bg-slate-800 p-3"><p class="text-xs text-slate-400">Tab 3 &amp; 4</p><p class="mt-1 text-sm font-bold text-emerald-400">3_Arus_Kas &amp; 4_Neraca (Seimbang)</p></div>
+            </div>
+          </div>`;
+      }
+
+      panel.innerHTML = `
+        <div class="grid items-center gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <span class="inline-block rounded-lg bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">${meta.title}</span>
+            <h3 class="mt-3 text-xl font-extrabold text-slate-900">"${meta.quote}"</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">${meta.desc}</p>
+          </div>
+          <div class="lg:col-span-7">${interactiveHtml}</div>
+        </div>`;
+
+      panel.querySelectorAll('[data-toggle-task]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.toggleTask);
+          const item = roleState.stafTasks.find((x) => x.id === id);
+          if (item) item.done = !item.done;
+          renderRolePanel();
+        });
+      });
+      panel.querySelectorAll('[data-verify-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.verifyId);
+          const item = roleState.supervisorQueue.find((x) => x.id === id);
+          if (item) item.status = item.status === 'Terverifikasi' ? 'Menunggu' : 'Terverifikasi';
+          renderRolePanel();
+        });
+      });
+    }
+
+    document.querySelectorAll('.role-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        roleState.active = tab.dataset.role;
+        document.querySelectorAll('.role-tab').forEach((t) => {
+          t.className = t.dataset.role === roleState.active
+            ? 'role-tab rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition'
+            : 'role-tab rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50';
+        });
+        renderRolePanel();
+      });
+    });
+    renderRolePanel();
+
+    // 5. FAQ Accordion
+    document.querySelectorAll('.faq-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        body.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+
+    // 6. Onboarding Modal & Config Generator
+    const modal = document.getElementById('blueprint-modal');
+    const bpForm = document.getElementById('blueprint-form');
+    const bpResult = document.getElementById('blueprint-result');
+    const bpResultBody = document.getElementById('blueprint-result-body');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    document.querySelectorAll('[data-open-blueprint]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+    document.getElementById('close-blueprint-modal').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+
+    let lastBlueprintText = '';
+    bpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('bp-nama').value.trim();
+      const segmen = document.getElementById('bp-industri').value;
+      const pajak = document.getElementById('bp-pajak').value;
+      const pos = document.getElementById('bp-pos').value;
+
+      lastBlueprintText = `Onboarding Sentinel AI — ${nama} | Segmen: ${segmen} | Pajak: ${pajak} | Integrasi: ${pos} | Google Sheets: [Sentinel AI] Rekap Kasir - ${nama} (Isolated UU PDP).`;
+      bpResultBody.innerHTML = `
+        <p><strong>Usaha:</strong> ${nama}</p>
+        <p><strong>Segmen &amp; Pajak:</strong> ${segmen.toUpperCase()} · ${pajak}</p>
+        <p><strong>Jalur Integrasi:</strong> ${pos}</p>
+        <p><strong>Ruang Data (UU PDP):</strong> Google Sheets <code>[Sentinel AI] Rekap Kasir - ${nama}</code> + Grup WA/Telegram terisolasi.</p>`;
+      const waMsg = encodeURIComponent(`Halo Jakarta AI Native, saya mau aktivasi Pilot Audit Sentinel AI:\n- Usaha: ${nama}\n- Segmen: ${segmen.toUpperCase()}\n- Pajak: ${pajak}\n- Jalur Kasir: ${pos}`);
+      document.getElementById('btn-send-wa').href = `https://wa.me/6281290797251?text=${waMsg}`;
+      bpResult.classList.remove('hidden');
+      lucide.createIcons();
+      showToast('Konfigurasi Onboarding berhasil dibuat!');
+    });
+
+    document.getElementById('btn-copy-bp').addEventListener('click', () => {
+      if (!lastBlueprintText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastBlueprintText).then(() => showToast('Konfigurasi disalin ke clipboard!'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = lastBlueprintText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Konfigurasi disalin ke clipboard!');
+      }
+    });
   </script>
 </body>
 </html>
