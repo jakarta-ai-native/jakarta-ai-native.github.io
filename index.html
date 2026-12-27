@@ -1,973 +1,182 @@
-<!DOCTYPE html>
-<html lang="id">
+<!doctype html>
+<html lang="id" data-jan-etalase="1">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self'; frame-ancestors 'none';">
-<title>Nadia · Made in Indonesia — Catat Kas Harian dari Chat WhatsApp</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
+  <title>Jakarta AI Native — Etalase Produk &amp; Layanan</title>
+  <meta name="description" content="Etalase resmi produk dan layanan Jakarta AI Native: sistem AI modular yang aman, terkendali, dan praktis untuk operasional bisnis.">
   <style>
     :root {
-      --emerald: #0F5C4D;
-      --emerald-deep: #093B31;
-      --emerald-soft: #E7F1EE;
-      --cream: #FBF8F1;
-      --sand: #F2ECE0;
-      --amber: #F5B942;
-      --amber-hover: #E5A62C;
-      --ink: #18221F;
-      --muted: #55645F;
-      --line: #DFD8CA;
-      --white: #FFFFFF;
-      --wa-bg: #EFEAE2;
-      --wa-out: #D9FDD3;
-      --wa-dot: #25D366;
+      --bg: #F7F7F5;
+      --surface: #FFFFFF;
+      --ink: #14181F;
+      --muted: #4B5563;
+      --line: #E2E6EA;
+      --accent: #0F766E;
+      --accent-dark: #115E59;
+      --badge-bg: #CCFBF1;
+      --badge-ink: #115E59;
+      --radius: 16px;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
-      background: var(--cream);
+      margin: 0;
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      font: 400 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-
-    h1, h2, h3, .font-display {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header */
+    .wrap { width: min(100% - 32px, 960px); margin-inline: auto; }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(251, 248, 241, 0.92);
-      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(247, 247, 245, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 16px;
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 0;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 800;
-      font-size: 1.05rem;
-      white-space: nowrap;
-    }
-    .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-    nav a, nav button {
-      background: none;
-      border: none;
-      font: inherit;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.15s ease;
-    }
-    nav a:hover, nav button:hover { color: var(--emerald); }
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: var(--emerald);
-      color: var(--white) !important;
-      font-weight: 700 !important;
-      font-size: 0.9rem !important;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.15s ease, transform 0.12s ease;
-    }
-    .nav-cta:hover { background: var(--emerald-deep); transform: translateY(-1px); }
-    .menu-btn {
-      display: none;
-      background: none;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-weight: 700;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    /* Buttons */
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px 28px;
-      border-radius: 999px;
-      background: var(--amber);
-      color: var(--ink);
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 800;
-      font-size: 1rem;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(245, 185, 66, 0.28);
-      transition: background 0.15s ease, transform 0.12s ease;
-    }
-    .btn-primary:hover { background: var(--amber-hover); transform: translateY(-1px); }
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 20px;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--emerald);
-      font-weight: 700;
-      font-size: 0.98rem;
-      text-decoration: none;
-      border: 1.5px solid var(--emerald);
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .btn-ghost:hover { background: var(--emerald-soft); }
-
-    /* Hero */
-    .hero {
-      padding: 48px 0 68px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 44px;
-      align-items: center;
-    }
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      font-weight: 700;
-      font-size: 0.84rem;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 18px;
-      max-width: 15ch;
-    }
-    .hero-sub {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 48ch;
-      margin-bottom: 28px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .hero-trust {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Interactive Phone Simulation */
-    .phone-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 18px 46px rgba(9, 59, 49, 0.11);
-      max-width: 420px;
-      margin: 0 auto;
-    }
-    .phone-head {
-      background: var(--emerald);
-      color: var(--white);
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .phone-profile {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .phone-profile img {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-    }
-    .phone-name {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      line-height: 1.2;
-    }
-    .phone-status {
-      font-size: 0.78rem;
-      color: #D7EFE8;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .dot-online {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--wa-dot);
-      display: inline-block;
-    }
-    .sim-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      color: var(--white);
-      white-space: nowrap;
-    }
-    .sim-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 10px 12px;
-      background: #F6F4EE;
-      border-bottom: 1px solid var(--line);
-    }
-    .sim-tab {
-      border: none;
-      background: transparent;
-      padding: 8px 6px;
-      border-radius: 10px;
-      font: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .sim-tab.active {
-      background: var(--emerald);
-      color: var(--white);
-    }
-    .wa-body {
-      background: var(--wa-bg);
-      padding: 18px 14px;
-      min-height: 310px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .bubble-out {
-      align-self: flex-end;
-      background: var(--wa-out);
-      border-radius: 14px 14px 4px 14px;
-      padding: 10px 13px;
-      max-width: 84%;
-      font-size: 0.88rem;
-      color: var(--ink);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-    }
-    .bubble-in {
-      align-self: flex-start;
-      background: var(--white);
-      border: 1.5px solid rgba(15, 92, 77, 0.25);
-      border-radius: 14px 14px 14px 4px;
-      padding: 14px 15px;
-      width: 92%;
-      font-size: 0.86rem;
-      color: var(--ink);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      animation: popIn 0.22s ease;
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .recap-head {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 800;
-      color: var(--emerald);
-      font-size: 0.94rem;
-      margin-bottom: 2px;
-    }
-    .recap-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .recap-total {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 800;
-      font-size: 1.45rem;
-      color: var(--emerald);
-      margin: 6px 0 10px;
-    }
-    .recap-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 3px 0;
-      font-size: 0.84rem;
-    }
-    .recap-footer {
-      margin-top: 10px;
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: #F4F8F6;
-      color: var(--emerald);
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-    .wave-row {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      margin-top: 6px;
-      height: 22px;
-    }
-    .wave-bar {
-      width: 4px;
-      border-radius: 3px;
-      background: var(--emerald);
-      display: inline-block;
-    }
-
-    /* Sections */
-    section.band { padding: 68px 0; }
-    section.band-alt { background: var(--sand); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .sec-head {
-      max-width: 620px;
-      margin-bottom: 40px;
-    }
-    .sec-head h2 {
-      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-    .sec-head p { color: var(--muted); font-size: 1.04rem; }
-
-    /* Steps — clean open columns */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-    }
-    .step-item {
-      padding-top: 18px;
-      border-top: 3px solid var(--emerald);
-    }
-    .step-num {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: var(--emerald);
-      margin-bottom: 10px;
-    }
-    .step-item h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; }
-    .step-item p { color: var(--muted); font-size: 0.98rem; }
-
-    /* Time calculator */
-    .calc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .calc-box {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 28px;
-    }
-    .calc-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    .calc-val {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--emerald);
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--emerald);
-      height: 8px;
-      cursor: pointer;
-      margin-bottom: 24px;
-    }
-    .bar-row { margin-bottom: 16px; }
-    .bar-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .bar-track {
-      height: 14px;
-      border-radius: 999px;
-      background: #ECE7DC;
-      overflow: hidden;
-    }
-    .bar-fill-manual {
-      height: 100%;
-      border-radius: 999px;
-      background: #D96957;
-      transition: width 0.2s ease;
-    }
-    .bar-fill-nadia {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--emerald);
-      transition: width 0.2s ease;
-    }
-    .calc-result {
-      margin-top: 20px;
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: var(--emerald-soft);
-      color: var(--emerald-deep);
-      font-size: 0.96rem;
-    }
-    .fit-list {
-      list-style: none;
-      display: grid;
-      gap: 14px;
-      margin-top: 18px;
-    }
-    .fit-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 1rem;
-      color: var(--ink);
-    }
-    .fit-check {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--amber);
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* Trust & Banner */
-    .trust-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .trust-banner {
-      width: 100%;
-      height: auto;
-      border-radius: 22px;
-      border: 1px solid var(--line);
-      display: block;
-    }
-    .privacy-note {
-      font-size: 1.08rem;
-      color: var(--ink);
-      margin-bottom: 18px;
-    }
-
-    /* Final CTA */
-    .final-cta {
-      background: var(--emerald-deep);
-      color: var(--white);
-      padding: 72px 0;
-      text-align: center;
-    }
-    .final-cta h2 {
-      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-    .final-cta p {
-      color: #CBE4DC;
-      font-size: 1.08rem;
-      max-width: 52ch;
-      margin: 0 auto 28px;
-    }
-    .final-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
-    .btn-outline-light {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 24px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      color: var(--white);
-      font-weight: 700;
-      text-decoration: none;
-      transition: background 0.15s ease;
-    }
-    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.12); }
-
-    /* Privacy View */
-    #privacy-view {
-      display: none;
-      padding: 56px 0 84px;
-    }
-    .privacy-doc {
-      max-width: 740px;
-      margin: 0 auto;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 36px;
-    }
-    .privacy-doc h1 { font-size: 2rem; margin-bottom: 8px; }
-    .privacy-doc .updated { color: var(--muted); font-size: 0.92rem; margin-bottom: 28px; }
-    .privacy-doc h2 { font-size: 1.2rem; color: var(--emerald); margin: 22px 0 8px; }
-    .privacy-doc p { color: var(--ink); margin-bottom: 10px; }
-
-    /* Footer */
+      font-weight: 800; font-size: 17px; letter-spacing: -0.02em;
+      color: var(--ink); text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { padding: 52px 0 36px; }
+    .eyebrow {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: var(--badge-bg); color: var(--badge-ink);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 16px 0 12px; font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.15; letter-spacing: -0.03em; max-width: 18ch;
+    }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 17px; max-width: 58ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 18px; border-radius: 10px; font-size: 15px; font-weight: 700;
+      text-decoration: none; transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #FFFFFF; border: 1px solid var(--accent); }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    section { padding: 28px 0 40px; }
+    h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.02em; }
+    .sec-sub { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+    .prod-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .prod-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; display: grid; grid-template-columns: 1fr;
+    }
+    .prod-thumb {
+      width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+      background: #E5E7EB;
+    }
+    .prod-body { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .badge {
+      display: inline-block; width: fit-content; padding: 4px 10px; border-radius: 999px;
+      background: var(--badge-bg); color: var(--badge-ink); font-size: 12px; font-weight: 700;
+    }
+    .prod-title { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .prod-desc { margin: 0; color: var(--muted); font-size: 15px; }
+    .note {
+      margin: 14px 0 0; font-size: 13px; color: var(--muted);
+    }
+    .pillars { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .pillar {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    }
+    .pillar h3 { margin: 0 0 6px; font-size: 16px; }
+    .pillar p { margin: 0; color: var(--muted); font-size: 14px; }
     footer {
-      background: var(--cream);
-      border-top: 1px solid var(--line);
-      padding: 28px 0;
-      font-size: 0.9rem;
-      color: var(--muted);
+      border-top: 1px solid var(--line); margin-top: 28px; padding: 24px 0 36px;
+      color: var(--muted); font-size: 14px;
     }
-    .foot-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+    .foot-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center;
     }
-    footer button {
-      background: none;
-      border: none;
-      font: inherit;
-      color: var(--emerald);
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    /* Responsive */
-    @media (max-width: 860px) {
-      .hero-grid, .steps-grid, .calc-grid, .trust-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-      .hero { padding: 32px 0 52px; }
-      section.band { padding: 52px 0; }
-      .privacy-doc { padding: 24px; }
-      nav {
-        display: none;
-        position: absolute;
-        top: 68px;
-        left: 0;
-        right: 0;
-        background: var(--cream);
-        border-bottom: 1px solid var(--line);
-        flex-direction: column;
-        padding: 18px 20px;
-        align-items: flex-start;
-        gap: 14px;
-      }
-      nav.open { display: flex; }
-      .menu-btn { display: inline-flex; }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    @media (min-width: 720px) {
+      .prod-card { grid-template-columns: 320px 1fr; align-items: stretch; }
+      .prod-thumb { height: 100%; aspect-ratio: auto; }
+      .pillars { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav-wrap">
-      <a href="#beranda" class="brand" id="brand-home">
-        <img src="assets/img_1.jpg" alt="Logo Nadia Jakarta AI Native" loading="lazy" decoding="async" width="1024" height="1024" />
-        <span style='font-size:0.72rem;font-weight:600;letter-spacing:0.04em;opacity:0.82;'>Made in Indonesia</span>
-      </a>
-      <button class="menu-btn" id="menu-toggle" aria-label="Buka menu">Menu</button>
-      <nav id="main-nav">
-        <a href="#cara-kerja" class="nav-link">Cara Kerja</a>
-        <a href="#simulasi-waktu" class="nav-link">Hemat Waktu</a>
-        <button type="button" id="open-privacy-nav">Kebijakan Privasi</button>
-        <a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener" class="nav-cta">Coba 7 Hari</a>
+    <div class="wrap nav">
+      <a class="brand" href="./">Jakarta <span>AI Native</span></a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#produk">Produk</a>
+        <a href="#prinsip">Prinsip</a>
+        <a href="#kontak">Kontak</a>
       </nav>
     </div>
   </header>
 
-  <main id="home-view">
-    <!-- HERO -->
-    <section class="hero" id="beranda">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-kicker">Khusus warung, kedai &amp; kafe 1 cabang</div>
-          <h1>Catat kas harian cukup dari chat WhatsApp.</h1>
-          <p class="hero-sub">Cukup ketik chat biasa, kirim foto nota, pesan suara, atau video pendek. Nadia merapikannya jadi rekap usaha yang jelas tanpa mesin kasir baru atau aplikasi rumit.</p>
-          <div class="hero-actions">
-            <a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener" class="btn-primary">Coba Gratis 7 Hari via WhatsApp</a>
-            <a href="#cara-kerja" class="btn-ghost">Lihat cara kerja</a>
-          </div>
-          <p class="hero-trust">Rp0 beli alat baru · Kita bantu pasang sampai jalan · Data tetap milik Anda</p>
-        </div>
-
-        <div>
-          <div class="phone-card" aria-label="Pratinjau simulasi chat WhatsApp Nadia">
-            <div class="phone-head">
-              <div class="phone-profile">
-                <img src="assets/img_2.jpg" alt="Foto profil Nadia" loading="lazy" decoding="async" width="1024" height="1024" />
-                <div>
-                  <div class="phone-name">Nadia · Catat Kas Otomatis</div>
-                  <div class="phone-status"><span class="dot-online"></span> siap mencatat 24 jam</div>
-                </div>
-              </div>
-              <span class="sim-badge">Data Simulasi</span>
-            </div>
-            <div class="sim-tabs" role="tablist" style="grid-template-columns: repeat(4, 1fr);">
-              <button type="button" class="sim-tab active" data-mode="teks" role="tab" aria-selected="true" style="font-size:0.78rem;padding:9px 4px;">Chat Teks</button>
-              <button type="button" class="sim-tab" data-mode="foto" role="tab" aria-selected="false" style="font-size:0.78rem;padding:9px 4px;">Foto Nota</button>
-              <button type="button" class="sim-tab" data-mode="vn" role="tab" aria-selected="false" style="font-size:0.78rem;padding:9px 4px;">Suara</button>
-              <button type="button" class="sim-tab" data-mode="video" role="tab" aria-selected="false" style="font-size:0.78rem;padding:9px 4px;">Video</button>
-            </div>
-            <div class="wa-body" id="wa-sim-output"></div>
-          </div>
-        </div>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Jakarta AI Native</span>
+      <h1>Sistem AI Modular yang Aman, Terkendali, dan Praktis</h1>
+      <p class="lead">Etalase resmi produk dan layanan Jakarta AI Native. Kami merancang alat bantu AI yang langsung terpakai di operasional harian tanpa menambah kerumitan teknis.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#produk">Lihat Produk</a>
+        <a class="btn btn-ghost" href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener noreferrer">Hubungi via WhatsApp</a>
       </div>
     </section>
 
-    <!-- 3 LANGKAH -->
-    <section class="band band-alt" id="cara-kerja">
-      <div class="container">
-        <div class="sec-head">
-          <h2>Tiga langkah sederhana setiap hari</h2>
-          <p>Pakai kebiasaan yang sudah dilakukan kasir dan pemilik usaha setiap saat: mengirim pesan WhatsApp.</p>
-        </div>
-        <div class="steps-grid">
-          <div class="step-item">
-            <div class="step-num">LANGKAH 01</div>
-            <h3>Kirim seperti biasa</h3>
-            <p>Cukup ketik ringkas, foto nota kertas, rekam pesan suara saat tangan sibuk, atau kirim video pendek.</p>
-          </div>
-          <div class="step-item">
-            <div class="step-num">LANGKAH 02</div>
-            <h3>Terima rekap rapi</h3>
-            <p>Nadia menyusun rincian barang, tanggal, dan total rupiah dalam satu balasan bersih tanpa dobel catat.</p>
-          </div>
-          <div class="step-item">
-            <div class="step-num">LANGKAH 03</div>
-            <h3>Pantau tanpa begadang</h3>
-            <p>Kolom uang masuk dan belanja terpisah rapi sehingga selisih bersih harian langsung terlihat saat tutup toko.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- KALKULATOR WAKTU & COCOK UNTUK -->
-    <section class="band" id="simulasi-waktu">
-      <div class="container calc-grid">
-        <div>
-          <h2 class="font-display" style="font-size: clamp(1.7rem, 3vw, 2.25rem); margin-bottom: 12px;">Dibuat untuk pemilik usaha yang sibuk melayani pelanggan</h2>
-          <p style="color: var(--muted); font-size: 1.02rem;">Masalah utama bukan kurang rajin mencatat, melainkan alat yang terlalu banyak langkah saat antrean sedang ramai.</p>
-          <ul class="fit-list">
-            <li><span class="fit-check">✓</span><span><strong>Warung makan &amp; kedai kopi</strong> yang ingin rekap tutup toko cepat beres.</span></li>
-            <li><span class="fit-check">✓</span><span><strong>Toko kelontong &amp; usaha rumahan</strong> yang masih menyimpan banyak nota kertas belanja.</span></li>
-            <li><span class="fit-check">✓</span><span><strong>Pemilik 1 cabang</strong> yang ingin kasir tetap fokus melayani tanpa belajar aplikasi rumit.</span></li>
-          </ul>
-        </div>
-
-        <div class="calc-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <strong style="font-family:'Plus Jakarta Sans',sans-serif;">Simulasi Waktu Rekap Malam</strong>
-            <span style="font-size:0.75rem; font-weight:700; color:var(--emerald); background:var(--emerald-soft); padding:4px 10px; border-radius:999px;">Data Simulasi</span>
-          </div>
-          <div class="calc-label">
-            <label for="nota-slider">Jumlah nota per hari</label>
-            <span class="calc-val"><span id="nota-count">25</span> nota</span>
-          </div>
-          <input type="range" id="nota-slider" min="5" max="100" step="5" value="25" />
-
-          <div class="bar-row">
-            <div class="bar-meta">
-              <span>Rekap manual tulis ulang</span>
-              <span id="manual-min">38 menit/hari</span>
+    <section id="produk">
+      <h2>Produk Tersedia</h2>
+      <p class="sec-sub">Saat ini kami memajang produk yang sudah siap diuji dan dipakai secara terkendali.</p>
+      <div class="prod-grid">
+        <article class="prod-card">
+          <img class="prod-thumb" src="assets/img_1.jpg" alt="Ilustrasi Nadia — Asisten AI UMKM" width="1024" height="1024" loading="lazy" decoding="async">
+          <div class="prod-body">
+            <span class="badge">Pilot Terkendali</span>
+            <h3 class="prod-title">Nadia</h3>
+            <p class="prod-desc">Asisten pencatatan transaksi dan laporan usaha otomatis melalui WhatsApp &amp; Telegram. Dirancang untuk membantu pemilik UMKM merapikan arus catatan harian tanpa belajar aplikasi baru.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="nadia/">Lihat Detail Nadia</a><a class="btn btn-ghost" href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener noreferrer">Tanya via WhatsApp</a>
             </div>
-            <div class="bar-track"><div class="bar-fill-manual" id="bar-manual" style="width: 75%;"></div></div>
           </div>
-          <div class="bar-row">
-            <div class="bar-meta">
-              <span>Ketik/foto/VN lewat chat Nadia</span>
-              <span id="nadia-min" style="color:var(--emerald);">6 menit/hari</span>
-            </div>
-            <div class="bar-track"><div class="bar-fill-nadia" id="bar-nadia" style="width: 12%;"></div></div>
-          </div>
-          <div class="calc-result">
-            Perkiraan waktu hemat: <strong id="saved-month">~15,8 jam per bulan</strong> — bisa dipakai istirahat atau mengurus pelanggan. *(Asumsi simulasi: manual 1,5 menit/nota vs chat 15 detik/nota).*
-          </div>
-        </div>
+        </article>
       </div>
+      <p class="note">Produk dan layanan Jakarta AI Native lainnya hanya ditampilkan di etalase ini setelah melewati tahap pengujian internal.</p>
     </section>
 
-    <!-- KEPERCAYAAN & PRIVASI -->
-    <section class="band band-alt">
-      <div class="container trust-grid">
-        <div>
-          <img src="assets/img_3.jpg" alt="Ilustrasi Nadia Catat Kas Harian dari Chat" class="trust-banner" loading="lazy" decoding="async" width="1344" height="756" />
+    <section id="prinsip">
+      <h2>Prinsip Kerja Kami</h2>
+      <p class="sec-sub">Fondasi keamanan dan kendali yang diterapkan pada setiap produk Jakarta AI Native.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <h3>Data Terisolasi</h3>
+          <p>Setiap klien menggunakan ruang kerja dan akses terpisah agar catatan usaha tidak tercampur.</p>
         </div>
-        <div>
-          <h2 class="font-display" style="font-size: clamp(1.7rem, 3vw, 2.25rem); margin-bottom: 14px;">Catatan usaha Anda tetap milik Anda sendiri</h2>
-          <p class="privacy-note">Data transaksi Anda hanya dipakai untuk menyusun rekap usaha sendiri, tidak dibagikan ke usaha lain, dan tetap berada di kendali Anda sepenuhnya.</p>
-          <p style="color: var(--muted); font-size: 0.96rem; margin-bottom: 22px;">Uji coba 7 hari dilakukan secara terbatas untuk pemilik warung dan kafe agar kami bisa mendampingi langsung sampai catatan harian berjalan nyaman.</p>
-          <button type="button" class="btn-ghost" id="open-privacy-body">Baca Kebijakan Privasi Lengkap</button>
+        <div class="pillar">
+          <h3>Terkendali Manusia</h3>
+          <p>Keputusan penting tetap di tangan Anda, dengan hak penghapusan data maksimal 7 hari kerja.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section class="final-cta">
-      <div class="container">
-        <h2>Siap merapikan catatan usaha minggu ini?</h2>
-        <p>Coba gratis 7 hari lewat WhatsApp. Kami bantu dari pesan pertama sampai rekap harian rapi di tangan Anda.</p>
-        <div class="final-actions">
-          <a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener" class="btn-primary">Mulai Uji Coba 7 Hari</a>
-          <a href="https://t.me/Jakarta_AINativebot" target="_blank" rel="noopener" class="btn-outline-light">Coba via Telegram @Jakarta_AINativebot</a>
+        <div class="pillar">
+          <h3>Transparan &amp; Jujur</h3>
+          <p>Seluruh contoh tampilan ditandai jelas dengan label <strong>[Data Simulasi]</strong> tanpa janji berlebihan.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- PRIVACY VIEW -->
-  <section id="privacy-view" aria-label="Kebijakan Privasi">
-    <div class="container">
-      <div class="privacy-doc">
-        <button type="button" class="btn-ghost" id="back-home-btn" style="margin-bottom: 20px; padding: 9px 16px; font-size: 0.9rem;">← Kembali ke Beranda</button>
-        <h1>Kebijakan Privasi</h1>
-        <p class="updated">Nadia · Made in Indonesia · Pembaruan terakhir: 21 Desember 2026</p>
-
-        <h2>1. Data yang Anda kirimkan</h2>
-        <p>Saat memakai Nadia melalui WhatsApp atau Telegram, Anda dapat mengirimkan teks transaksi, foto nota, pesan suara, atau video pendek untuk disusun menjadi rekap kas harian.</p>
-
-        <h2>2. Tujuan penggunaan</h2>
-        <p>Seluruh data tersebut hanya digunakan untuk membaca, merapikan, dan menyusun laporan rekap bagi usaha Anda sendiri.</p>
-
-        <h2>3. Kepemilikan dan kerahasiaan</h2>
-        <p>Data transaksi tetap milik Anda sepenuhnya. Pengelola Nadia (Jakarta AI Native) tidak menjual, menyewakan, atau membagikan catatan usaha Anda kepada pemilik usaha lain maupun pihak ketiga untuk kepentingan promosi.</p>
-
-        <h2>4. Penghapusan dan pertanyaan</h2>
-        <p>Jika Anda ingin menghentikan uji coba atau meminta penghapusan riwayat catatan usaha Anda, silakan hubungi kontak resmi Nadia melalui WhatsApp Business.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container foot-wrap">
-      <span>Nadia · Made in Indonesia · Batam (dikelola Jakarta AI Native)</span>
-      <span><button type="button" id="open-privacy-foot">Kebijakan Privasi</button></span>
+  <footer id="kontak">
+    <div class="wrap foot-row">
+      <span>&copy; 2026 Jakarta AI Native</span>
+      <span><a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://t.me/Jakarta_AINativebot" target="_blank" rel="noopener noreferrer">Telegram</a></span>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      const SIM_DATA = {
-        teks: {
-          out: "<strong>Chat teks biasa</strong><br><span style='color:#23312D;font-size:0.86rem'>“Kopi susu 2 40rb, roti bakar 2 50rb, air mineral 4 40rb, diskon 10rb”</span>",
-          title: "✅ Rekap Chat Kasir",
-          meta: "20/12/2026 · Pesan teks biasa",
-          total: "Rp120.000",
-          rows: [
-            ["Kopi Susu x2", "Rp40.000"],
-            ["Roti Bakar x2", "Rp50.000"],
-            ["Air Mineral x4", "Rp40.000"],
-            ["Diskon nota", "-Rp10.000"]
-          ],
-          footer: "Promo toko: Simpan struk WA ini untuk pesan ulang."
-        },
-        foto: {
-          out: "<strong>Foto nota terkirim</strong><br><span style='color:#55645F;font-size:0.8rem'>Toko Kopi &amp; Roti · 20/12/2026</span>",
-          title: "✅ Rekap Kasir",
-          meta: "20/12/2026 · Nagoya Batam",
-          total: "Rp120.000",
-          rows: [
-            ["Kopi Susu x2", "Rp40.000"],
-            ["Roti Bakar x2", "Rp50.000"],
-            ["Air Mineral x4", "Rp40.000"],
-            ["Diskon nota", "-Rp10.000"]
-          ],
-          footer: "Promo toko: Simpan struk WA ini untuk pesan ulang."
-        },
-        vn: {
-          out: "<strong>Pesan suara (0:24)</strong><div class='wave-row'>" +
-               [10,18,12,22,16,9,20,14,19,11,17,8,21,15,12,18].map(h => `<span class="wave-bar" style="height:${h}px"></span>`).join("") +
-               "</div><span style='color:#55645F;font-size:0.78rem'>“Belanja susu &amp; kopi total seratus dua puluh ribu tunai.”</span>",
-          title: "✅ Rekap Suara Kasir (Tunai)",
-          meta: "20/12/2026 · Pesan suara",
-          total: "Rp120.000",
-          rows: [
-            ["Metode bayar", "Tunai"],
-            ["Jenis catatan", "Belanja harian"],
-            ["Status", "Tercatat rapi"]
-          ],
-          footer: "Promo toko: Simpan struk WA ini untuk pesan ulang."
-        },
-        video: {
-          out: "<strong>Video pendek nota (0:27)</strong><br><span style='color:#55645F;font-size:0.8rem'>Rekaman singkat 1 transaksi kasir</span>",
-          title: "✅ Rekap Video Kasir",
-          meta: "20/12/2026 · Video pendek",
-          total: "Rp120.000",
-          rows: [
-            ["Jumlah item", "3 jenis barang"],
-            ["Duplikasi", "Tidak ada (0)"],
-            ["Ringkasan", "Siap dicek"]
-          ],
-          footer: "Promo toko: Simpan struk WA ini untuk pesan ulang."
-        }
-      };
-
-      const simOutput = document.getElementById("wa-sim-output");
-      const tabs = document.querySelectorAll(".sim-tab");
-
-      function renderSim(mode) {
-        const d = SIM_DATA[mode] || SIM_DATA.teks;
-        const rowsHtml = d.rows.map(([k, v]) => `<div class="recap-row"><span>${k}</span><strong>${v}</strong></div>`).join("");
-        simOutput.innerHTML = `
-          <div class="bubble-out">${d.out}</div>
-          <div class="bubble-in">
-            <div class="recap-head">${d.title}</div>
-            <div class="recap-meta">${d.meta}</div>
-            <div class="recap-total">${d.total}</div>
-            ${rowsHtml}
-            <div class="recap-footer">${d.footer}</div>
-          </div>
-        `;
-      }
-
-      tabs.forEach(btn => {
-        btn.addEventListener("click", () => {
-          tabs.forEach(t => {
-            t.classList.remove("active");
-            t.setAttribute("aria-selected", "false");
-          });
-          btn.classList.add("active");
-          btn.setAttribute("aria-selected", "true");
-          renderSim(btn.dataset.mode);
-        });
-      });
-      renderSim("teks");
-
-      // Time-saving calculator
-      const slider = document.getElementById("nota-slider");
-      const notaCount = document.getElementById("nota-count");
-      const manualMin = document.getElementById("manual-min");
-      const nadiaMin = document.getElementById("nadia-min");
-      const barManual = document.getElementById("bar-manual");
-      const barNadia = document.getElementById("bar-nadia");
-      const savedMonth = document.getElementById("saved-month");
-
-      function updateCalc() {
-        const n = Number(slider.value) || 25;
-        const m = Math.round(n * 1.5);       // 1.5 min per receipt manually
-        const a = Math.max(1, Math.round(n * 0.25)); // 15 sec per receipt via chat
-        const maxRef = 150;
-        const savedHours = ((m - a) * 30 / 60).toFixed(1).replace(".", ",");
-        notaCount.textContent = String(n);
-        manualMin.textContent = `${m} menit/hari`;
-        nadiaMin.textContent = `${a} menit/hari`;
-        barManual.style.width = `${Math.min(100, (m / maxRef) * 100)}%`;
-        barNadia.style.width = `${Math.min(100, (a / maxRef) * 100)}%`;
-        savedMonth.textContent = `~${savedHours} jam per bulan`;
-      }
-      slider.addEventListener("input", updateCalc);
-      updateCalc();
-
-      // View switcher (Home <-> Privacy Policy)
-      const homeView = document.getElementById("home-view");
-      const privacyView = document.getElementById("privacy-view");
-      const mainNav = document.getElementById("main-nav");
-      const menuToggle = document.getElementById("menu-toggle");
-
-      function showPrivacy() {
-        homeView.style.display = "none";
-        privacyView.style.display = "block";
-        mainNav.classList.remove("open");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-      function showHome() {
-        privacyView.style.display = "none";
-        homeView.style.display = "block";
-        mainNav.classList.remove("open");
-      }
-
-      document.getElementById("open-privacy-nav").addEventListener("click", showPrivacy);
-      document.getElementById("open-privacy-body").addEventListener("click", showPrivacy);
-      document.getElementById("open-privacy-foot").addEventListener("click", showPrivacy);
-      document.getElementById("back-home-btn").addEventListener("click", () => {
-        showHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-      document.getElementById("brand-home").addEventListener("click", () => {
-        showHome();
-      });
-      document.querySelectorAll(".nav-link").forEach(a => {
-        a.addEventListener("click", () => {
-          showHome();
-        });
-      });
-      menuToggle.addEventListener("click", () => {
-        mainNav.classList.toggle("open");
-      });
-    })();
-  </script>
 </body>
 </html>
