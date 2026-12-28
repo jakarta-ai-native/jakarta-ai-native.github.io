@@ -813,3 +813,51 @@ body {
 .context-menu button:hover { background: var(--accent-soft); color: var(--accent); }
 .toast { background: var(--accent-deep); border-color: var(--accent-deep); color: #FBF8F1; box-shadow: 0 10px 28px rgba(9, 59, 49, 0.22); }
 .toast-undo { color: var(--amber); }
+
+/* === MOBILE TOPBAR & HERO POLISH (v2) === */
+.cmd-trigger {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 900px) {
+  .topbar {
+    height: 60px;
+    padding: 0 var(--s-2);
+    gap: var(--s-2);
+  }
+  .breadcrumb {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .bc-root,
+  .bc-sep {
+    display: none !important;
+  }
+  .bc-current {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cmd-trigger {
+    height: 44px;
+    padding: 0 14px;
+    gap: 0;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .cmd-trigger kbd {
+    display: none !important;
+  }
+  .hero h1 {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  .hero-actions .btn-ghost {
+    border-color: var(--border-strong);
+    background: var(--surface-1);
+  }
+}
