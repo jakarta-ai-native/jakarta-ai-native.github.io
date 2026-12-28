@@ -77,31 +77,36 @@
           <p class="hero-sub">Saat ini kami membuka akses <strong>pilot terkendali untuk Nadia</strong> — asisten pencatatan transaksi dari chat ke lembar kerja yang mudah diaudit.</p>
           <div class="hero-actions">
             <a href="nadia/index.html" class="btn btn-primary magnetic-btn tap-target">Lihat Halaman Nadia</a>
-            <a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" class="btn btn-secondary tap-target" rel="noopener noreferrer">Tanya via WhatsApp</a>
-            <a href="https://t.me/Jakarta_AINativebot" class="btn btn-ghost tap-target" rel="noopener noreferrer">Telegram</a>
+            <a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" class="btn btn-secondary tap-target" target="_blank" rel="noopener noreferrer">Tanya via WhatsApp</a>
+            <a href="https://t.me/Jakarta_AINativebot" class="btn btn-ghost tap-target" target="_blank" rel="noopener noreferrer">Telegram</a>
           </div>
         </section>
 
         <section class="seg-wrap" aria-label="Ringkasan informasi">
           <div class="segmented" role="tablist" aria-label="Pilih sudut pandang">
             <div class="seg-thumb" aria-hidden="true"></div>
-            <button type="button" class="seg-btn is-active tap-target" role="tab" aria-selected="true" data-segment="ringkasan">Ringkasan</button>
-            <button type="button" class="seg-btn tap-target" role="tab" aria-selected="false" data-segment="alur">Alur Kerja</button>
-            <button type="button" class="seg-btn tap-target" role="tab" aria-selected="false" data-segment="batasan">Batasan</button>
+            <button type="button" class="seg-btn is-active tap-target" role="tab" aria-selected="true" data-segment="ringkasan" aria-controls="segment-panel">Ringkasan</button>
+            <button type="button" class="seg-btn tap-target" role="tab" aria-selected="false" data-segment="alur" aria-controls="segment-panel">Alur Kerja</button>
+            <button type="button" class="seg-btn tap-target" role="tab" aria-selected="false" data-segment="batasan" aria-controls="segment-panel">Batasan</button>
           </div>
           <div class="seg-panel" id="segment-panel" role="tabpanel"></div>
         </section>
 
         <section class="workspace-section" aria-label="Modul Nadia">
           <div class="pill-tabs" role="tablist" aria-label="Filter modul">
-            <button type="button" class="pill-tab is-active tap-target" role="tab" aria-selected="true" data-filter="semua">Semua</button>
-            <button type="button" class="pill-tab tap-target" role="tab" aria-selected="false" data-filter="fitur">Fitur Inti</button>
-            <button type="button" class="pill-tab tap-target" role="tab" aria-selected="false" data-filter="kanal">Kanal</button>
-            <button type="button" class="pill-tab tap-target" role="tab" aria-selected="false" data-filter="keamanan">Privasi & Kontrol</button>
+            <button type="button" class="pill-tab is-active tap-target" role="tab" aria-selected="true" data-filter="semua" aria-controls="bento-list">Semua</button>
+            <button type="button" class="pill-tab tap-target" role="tab" aria-selected="false" data-filter="fitur" aria-controls="bento-list">Fitur Inti</button>
+            <button type="button" class="pill-tab tap-target" role="tab" aria-selected="false" data-filter="kanal" aria-controls="bento-list">Kanal</button>
+            <button type="button" class="pill-tab tap-target" role="tab" aria-selected="false" data-filter="keamanan" aria-controls="bento-list">Privasi & Kontrol</button>
           </div>
 
           <div class="split-view">
-            <div class="bento-grid" id="bento-list" aria-live="polite"></div>
+            <div class="bento-grid" id="bento-list" aria-live="polite">
+              <div class="bento-card skeleton-card" aria-hidden="true"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div>
+              <div class="bento-card skeleton-card" aria-hidden="true"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div>
+              <div class="bento-card skeleton-card" aria-hidden="true"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div>
+              <div class="bento-card skeleton-card" aria-hidden="true"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div>
+            </div>
 
             <aside class="detail-pane" aria-label="Detail modul">
               <div id="detail-pane-body"></div>
@@ -146,7 +151,7 @@
       <span aria-hidden="true">◆</span><span>Nadia</span>
     </button>
     <button type="button" class="bnav-item tap-target" data-nav="tersimpan">
-      <span aria-hidden="true">★</span><span>Simpan</span>
+      <span aria-hidden="true">★</span><span>Tersimpan</span>
       <span class="bnav-dot" data-saved-count hidden>0</span>
     </button>
     <button type="button" class="bnav-item tap-target" data-nav="panduan">

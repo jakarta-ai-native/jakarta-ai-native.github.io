@@ -122,7 +122,10 @@
     lastUndo: null,
     toastTimer: null,
     isRefreshing: false,
-    contextTargetId: null
+    contextTargetId: null,
+    sheetOpen: false,
+    lastFocusEl: null,
+    lastFocusItemId: null
   };
 
   const qs = (sel, root = document) => root.querySelector(sel);
@@ -242,7 +245,7 @@
       (g) => `
       <article class="snap-card">
         <div class="snap-media">
-          <img src="${escapeHtml(g.img)}" alt="${escapeHtml(g.title)}" width="640" height="400" loading="lazy" decoding="async">
+          <img src="${escapeHtml(g.img)}" alt="${escapeHtml(g.title)}" width="1024" height="1024" loading="lazy" decoding="async">
           <span class="pill-badge">${escapeHtml(g.tag)}</span>
         </div>
         <div class="snap-body">
@@ -304,9 +307,6 @@
         <article
           class="bento-card ${isSelected ? 'is-selected' : ''}"
           data-item-id="${escapeHtml(item.id)}"
-          tabindex="0"
-          role="button"
-          aria-pressed="${isSelected ? 'true' : 'false'}"
         >
           <div class="card-top">
             <span class="pill-badge">${escapeHtml(item.badge)}</span>
@@ -320,12 +320,19 @@
               ${isSaved ? '★' : '☆'}
             </button>
           </div>
-          <h3>${escapeHtml(item.title)}</h3>
-          <p>${escapeHtml(item.summary)}</p>
-          <div class="card-meta">
-            <span>${escapeHtml(item.metric)}</span>
-            <span class="meta-arrow" aria-hidden="true">→</span>
-          </div>
+          <button
+            type="button"
+            class="card-select-btn"
+            data-select-id="${escapeHtml(item.id)}"
+            aria-pressed="${isSelected ? 'true' : 'false'}"
+          >
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.summary)}</p>
+            <div class="card-meta">
+              <span>${escapeHtml(item.metric)}</span>
+              <span class="meta-arrow" aria-hidden="true">→</span>
+            </div>
+          </button>
         </article>`;
       })
       .join('');
@@ -440,29 +447,73 @@
     }
   }
 
+  function syncModalLock() {
+    document.body.classList.toggle('modal-open', state.paletteOpen || state.sheetOpen);
+  }
+
+  function captureFocus(itemId = null) {
+    state.lastFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    state.lastFocusItemId = itemId;
+  }
+
+  function restoreFocus() {
+    if (state.lastFocusEl && document.contains(state.lastFocusEl)) {
+      state.lastFocusEl.focus();
+    } else if (state.lastFocusItemId) {
+      qs(`.card-select-btn[data-select-id="${state.lastFocusItemId}"]`)?.focus();
+    }
+    state.lastFocusEl = null;
+    state.lastFocusItemId = null;
+  }
+
+  function trapFocus(e, container) {
+    if (e.key !== 'Tab' || !container) return;
+    const focusables = qsa(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      container
+    ).filter((el) => el.offsetParent !== null);
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   function openSheet() {
     const overlay = qs('#sheet-overlay');
     const sheet = qs('#bottom-sheet');
     if (!overlay || !sheet) return;
+    captureFocus(state.selectedId);
+    state.sheetOpen = true;
     overlay.hidden = false;
     sheet.hidden = false;
     sheet.style.transform = '';
+    syncModalLock();
     requestAnimationFrame(() => {
       overlay.classList.add('is-open');
       sheet.classList.add('is-open');
+      qs('#sheet-close-btn')?.focus();
     });
   }
 
   function closeSheet() {
     const overlay = qs('#sheet-overlay');
     const sheet = qs('#bottom-sheet');
-    if (!overlay || !sheet) return;
+    if (!overlay || !sheet || (!state.sheetOpen && sheet.hidden)) return;
+    state.sheetOpen = false;
     overlay.classList.remove('is-open');
     sheet.classList.remove('is-open');
     sheet.style.transform = '';
+    syncModalLock();
     setTimeout(() => {
       overlay.hidden = true;
       sheet.hidden = true;
+      restoreFocus();
     }, 220);
   }
 
@@ -498,6 +549,8 @@
     if (!indicator) return;
     let startY = 0, pulling = false, distance = 0;
     window.addEventListener('touchstart', (e) => {
+      if (state.paletteOpen || state.sheetOpen || !qs('#bottom-sheet')?.hidden) return;
+      if (e.target.closest('.snap-track, .pill-tabs, #cmd-modal, #bottom-sheet, #context-menu, input, textarea')) return;
       if (window.scrollY <= 0 && !state.isRefreshing) {
         startY = e.touches[0].clientY;
         pulling = true;
@@ -575,21 +628,27 @@
     const modal = qs('#cmd-modal');
     const input = qs('#cmd-input');
     if (!modal || !input) return;
+    captureFocus();
     state.paletteOpen = true;
     state.paletteIndex = 0;
     modal.hidden = false;
+    syncModalLock();
     requestAnimationFrame(() => modal.classList.add('is-open'));
     input.value = '';
     renderPalette();
     input.focus();
   }
 
-  function closePalette() {
+  function closePalette(shouldRestoreFocus = true) {
     const modal = qs('#cmd-modal');
-    if (!modal) return;
+    if (!modal || !state.paletteOpen) return;
     state.paletteOpen = false;
     modal.classList.remove('is-open');
-    setTimeout(() => { modal.hidden = true; }, 180);
+    syncModalLock();
+    setTimeout(() => {
+      modal.hidden = true;
+      if (shouldRestoreFocus && !state.sheetOpen) restoreFocus();
+    }, 180);
   }
 
   function renderPalette() {
@@ -722,6 +781,11 @@
         state.paletteOpen ? closePalette() : openPalette();
         return;
       }
+      if (e.key === 'Tab') {
+        if (state.paletteOpen) trapFocus(e, qs('#cmd-modal .cmd-box'));
+        else if (state.sheetOpen) trapFocus(e, qs('#bottom-sheet'));
+        return;
+      }
       if (e.key === 'Escape') {
         state.paletteOpen ? closePalette() : closeSheet();
         closeContextMenu();
@@ -766,8 +830,7 @@
     bindGlobalEvents();
     setupSheetSwipe();
     setupPullToRefresh();
-    renderSkeleton();
-    setTimeout(() => { renderCards(); }, 320);
+    renderCards();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

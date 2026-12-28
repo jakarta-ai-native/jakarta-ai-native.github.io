@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self'; frame-ancestors 'none';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self';">
 <title>Nadia · Made in Indonesia — Catat Kas Harian dari Chat WhatsApp</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,7 +52,7 @@
     /* Header */
     header {
       position: sticky;
-      top: 0;
+      top: 40px;
       z-index: 40;
       background: rgba(251, 248, 241, 0.92);
       backdrop-filter: blur(10px);
@@ -633,7 +633,7 @@
   </style>
 </head>
 <body>
-<div id="jan-backbar" style="position:sticky;top:0;z-index:9999;background:#14181F;color:#F7F7F5;padding:10px 16px;font:500 14px/1.3 system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;"><a href="../" style="color:#5EEAD4;text-decoration:none;font-weight:600;">&#8592; Etalase Jakarta AI Native</a><span style="font-size:12px;color:#CBD5E1;">Produk: Nadia</span></div>
+<div id="jan-backbar" style="position:sticky;top:0;z-index:9999;height:40px;background:#14181F;color:#F7F7F5;padding:0 16px;font:500 13px/1 system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap;"><a href="../" style="color:#5EEAD4;text-decoration:none;font-weight:600;">&#8592; Etalase Jakarta AI Native</a><span style="font-size:12px;color:#CBD5E1;">Produk: Nadia</span></div>
 
   <header>
     <div class="container nav-wrap">
@@ -646,7 +646,7 @@
         <a href="#cara-kerja" class="nav-link">Cara Kerja</a>
         <a href="#simulasi-waktu" class="nav-link">Hemat Waktu</a>
         <button type="button" id="open-privacy-nav">Kebijakan Privasi</button>
-        <a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener" class="nav-cta">Coba 7 Hari</a>
+        <a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener noreferrer" class="nav-cta">Coba 7 Hari</a>
       </nav>
     </div>
   </header>
@@ -660,7 +660,7 @@
           <h1>Catat kas harian cukup dari chat WhatsApp.</h1>
           <p class="hero-sub">Cukup ketik chat biasa, kirim foto nota, pesan suara, atau video pendek. Nadia merapikannya jadi rekap usaha yang jelas tanpa mesin kasir baru atau aplikasi rumit.</p>
           <div class="hero-actions">
-            <a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener" class="btn-primary">Coba Gratis 7 Hari via WhatsApp</a>
+            <a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener noreferrer" class="btn-primary">Coba Gratis 7 Hari via WhatsApp</a>
             <a href="#cara-kerja" class="btn-ghost">Lihat cara kerja</a>
           </div>
           <p class="hero-trust">Rp0 beli alat baru · Kita bantu pasang sampai jalan · Data tetap milik Anda</p>
@@ -673,16 +673,16 @@
                 <img src="../assets/img_2.jpg" alt="Foto profil Nadia" loading="lazy" decoding="async" width="1024" height="1024" />
                 <div>
                   <div class="phone-name">Nadia · Catat Kas Otomatis</div>
-                  <div class="phone-status"><span class="dot-online"></span> siap mencatat 24 jam</div>
+                  <div class="phone-status"><span class="dot-online"></span> fase pilot terkendali</div>
                 </div>
               </div>
               <span class="sim-badge">Data Simulasi</span>
             </div>
             <div class="sim-tabs" role="tablist" style="grid-template-columns: repeat(4, 1fr);">
-              <button type="button" class="sim-tab active" data-mode="teks" role="tab" aria-selected="true" style="font-size:0.78rem;padding:9px 4px;">Chat Teks</button>
-              <button type="button" class="sim-tab" data-mode="foto" role="tab" aria-selected="false" style="font-size:0.78rem;padding:9px 4px;">Foto Nota</button>
-              <button type="button" class="sim-tab" data-mode="vn" role="tab" aria-selected="false" style="font-size:0.78rem;padding:9px 4px;">Suara</button>
-              <button type="button" class="sim-tab" data-mode="video" role="tab" aria-selected="false" style="font-size:0.78rem;padding:9px 4px;">Video</button>
+              <button type="button" class="sim-tab active" data-mode="teks" role="tab" aria-selected="true" style="font-size:0.78rem;padding:9px 4px;min-height:44px;">Chat Teks</button>
+              <button type="button" class="sim-tab" data-mode="foto" role="tab" aria-selected="false" style="font-size:0.78rem;padding:9px 4px;min-height:44px;">Foto Nota</button>
+              <button type="button" class="sim-tab" data-mode="vn" role="tab" aria-selected="false" style="font-size:0.78rem;padding:9px 4px;min-height:44px;">Suara</button>
+              <button type="button" class="sim-tab" data-mode="video" role="tab" aria-selected="false" style="font-size:0.78rem;padding:9px 4px;min-height:44px;">Video</button>
             </div>
             <div class="wa-body" id="wa-sim-output"></div>
           </div>
@@ -756,7 +756,7 @@
             <div class="bar-track"><div class="bar-fill-nadia" id="bar-nadia" style="width: 12%;"></div></div>
           </div>
           <div class="calc-result">
-            Perkiraan waktu hemat: <strong id="saved-month">~15,8 jam per bulan</strong> — bisa dipakai istirahat atau mengurus pelanggan. *(Asumsi simulasi: manual 1,5 menit/nota vs chat 15 detik/nota).*
+            Perkiraan waktu hemat: <strong id="saved-month">~15,8 jam per bulan</strong> — bisa dipakai istirahat atau mengurus pelanggan. <em>(Asumsi simulasi: manual 1,5 menit/nota vs chat 15 detik/nota).</em>
           </div>
         </div>
       </div>
@@ -783,8 +783,8 @@
         <h2>Siap merapikan catatan usaha minggu ini?</h2>
         <p>Coba gratis 7 hari lewat WhatsApp. Kami bantu dari pesan pertama sampai rekap harian rapi di tangan Anda.</p>
         <div class="final-actions">
-          <a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener" class="btn-primary">Mulai Uji Coba 7 Hari</a>
-          <a href="https://t.me/Jakarta_AINativebot" target="_blank" rel="noopener" class="btn-outline-light">Coba via Telegram @Jakarta_AINativebot</a>
+          <a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener noreferrer" class="btn-primary">Mulai Uji Coba 7 Hari</a>
+          <a href="https://t.me/Jakarta_AINativebot" target="_blank" rel="noopener noreferrer" class="btn-outline-light">Coba via Telegram @Jakarta_AINativebot</a>
         </div>
       </div>
     </section>

@@ -1,10 +1,4 @@
----
-title: Jakarta AI Native
-emoji: 🛡️
-colorFrom: green
-colorTo: blue
-sdk: static
-pinned: false
----
-# Jakarta AI Native — Sentinel AI
-Sistem Audit Keuangan & Otomasi Operasional UMKM/F&B.
+# Jakarta AI Native
+
+Etalase resmi Jakarta AI Native (`https://jakarta-ai-native.github.io/`).
+Saat ini membuka akses **pilot terkendali untuk Nadia** (pencatatan transaksi UMKM dari chat ke lembar kerja).

@@ -140,8 +140,19 @@ button:active, a:active { transform: scale(0.95); }
 
 /* Tooltip */
 [data-tooltip] { position: relative; }
+body.modal-open { overflow: hidden; }
+.card-select-btn {
+  text-align: left;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.card-select-btn:active { transform: none; }
 @media (hover: hover) {
-  [data-tooltip]:hover::after {
+  [data-tooltip]:hover::after,
+  [data-tooltip]:focus-visible::after {
     content: attr(data-tooltip);
     position: absolute;
     left: 50%;
