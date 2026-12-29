@@ -2,9 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self';">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; base-uri 'self';">
 <title>Nadia · Made in Indonesia — Catat Kas Harian dari Chat WhatsApp</title>
+<link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -27,7 +28,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 124px; }
     body {
       font-family: "DM Sans", system-ui, -apple-system, sans-serif;
       background: var(--cream);
@@ -56,8 +57,11 @@
       z-index: 40;
       background: rgba(251, 248, 241, 0.92);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.2s ease;
     }
+    header.is-scrolled { box-shadow: 0 8px 22px rgba(9, 59, 49, 0.1); }
     .nav-wrap {
       display: flex;
       align-items: center;
@@ -118,6 +122,8 @@
     .nav-cta:hover { background: var(--emerald-deep); transform: translateY(-1px); }
     .menu-btn {
       display: none;
+      min-width: 44px;
+      min-height: 44px;
       background: none;
       border: 1px solid var(--line);
       border-radius: 10px;
@@ -422,6 +428,13 @@
       border-radius: 24px;
       padding: 28px;
     }
+    .calc-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
     .calc-label {
       display: flex;
       justify-content: space-between;
@@ -605,6 +618,9 @@
       text-decoration: underline;
     }
 
+    .mobile-bottom-nav, .mobile-fab { display: none; }
+    .mobile-bottom-nav a, .mobile-bottom-nav button { font: inherit; }
+
     /* Responsive */
     @media (max-width: 860px) {
       .hero-grid, .steps-grid, .calc-grid, .trust-grid {
@@ -622,13 +638,113 @@
         right: 0;
         background: var(--cream);
         border-bottom: 1px solid var(--line);
+        box-shadow: 0 12px 24px rgba(24, 34, 31, 0.12);
         flex-direction: column;
-        padding: 18px 20px;
+        padding: 12px 20px 18px;
         align-items: flex-start;
         gap: 14px;
       }
       nav.open { display: flex; }
       .menu-btn { display: inline-flex; }
+      .nav-wrap { height: 64px; }
+      nav { top: 64px; }
+      .container { padding-right: 18px; padding-left: 18px; }
+      .hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+      .hero-actions { align-items: stretch; }
+      .hero-actions .btn-primary, .hero-actions .btn-ghost { min-height: 48px; }
+      .phone-card { width: 100%; }
+      .sim-tabs { gap: 4px; padding: 8px; }
+      .sim-tab { min-width: 0; overflow-wrap: anywhere; }
+      .phone-head { padding: 12px; gap: 8px; flex-wrap: wrap; }
+      .phone-profile { min-width: 0; flex: 1 1 160px; }
+      .phone-profile > div { min-width: 0; }
+      .phone-name { overflow-wrap: anywhere; }
+      .recap-row { gap: 8px; flex-wrap: wrap; }
+      .recap-row > span { min-width: 0; overflow-wrap: anywhere; }
+      .wa-body { min-height: 0; }
+      .calc-box { padding: 20px; }
+      input[type="range"] { height: 44px; margin-bottom: 14px; touch-action: pan-x; }
+      .calc-heading { align-items: flex-start; flex-wrap: wrap; }
+      .bar-meta { align-items: flex-start; gap: 10px; }
+      .bar-meta span:first-child { min-width: 0; }
+      .bar-meta span:last-child { flex: 0 0 auto; text-align: right; }
+      .privacy-doc { padding: 20px; }
+      .mobile-bottom-nav {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 100;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line);
+        background: rgba(251, 248, 241, 0.94);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+      .mobile-bottom-nav a, .mobile-bottom-nav button {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        min-height: 52px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.7rem;
+        line-height: 1.2;
+        text-decoration: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mobile-bottom-nav a::before, .mobile-bottom-nav button::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        width: 22px;
+        height: 3px;
+        border-radius: 0 0 4px 4px;
+        background: var(--emerald);
+        transform: scaleX(0);
+        transition: transform 0.18s ease;
+      }
+      .mobile-bottom-nav [aria-current="page"] { color: var(--emerald); font-weight: 700; }
+      .mobile-bottom-nav [aria-current="page"]::before { transform: scaleX(1); }
+      .mobile-bottom-nav .mobile-nav-icon { font-size: 1.15rem; line-height: 1; }
+      .mobile-fab {
+        position: fixed;
+        right: 16px;
+        bottom: calc(78px + env(safe-area-inset-bottom));
+        z-index: 99;
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 16px;
+        border-radius: 999px;
+        background: var(--emerald);
+        box-shadow: 0 8px 22px rgba(9, 59, 49, 0.24);
+        color: var(--white);
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mobile-fab:active { transform: scale(0.94); }
+      .mobile-fab.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px) scale(0.94); }
+      main { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+      footer { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+      #privacy-view { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+      body.is-privacy-view .mobile-bottom-nav,
+      body.is-privacy-view .mobile-fab { display: none; }
+    }
+    .hero, #cara-kerja, #simulasi-waktu, #section-privasi { scroll-margin-top: 124px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -641,8 +757,8 @@
         <img src="../assets/img_1.jpg" alt="Logo Nadia Jakarta AI Native" loading="lazy" decoding="async" width="1024" height="1024" />
         <span style='font-size:0.72rem;font-weight:600;letter-spacing:0.04em;opacity:0.82;'>Made in Indonesia</span>
       </a>
-      <button class="menu-btn" id="menu-toggle" aria-label="Buka menu">Menu</button>
-      <nav id="main-nav">
+      <button class="menu-btn" id="menu-toggle" aria-label="Buka menu" aria-controls="main-nav" aria-expanded="false">Menu</button>
+      <nav id="main-nav" aria-label="Navigasi utama">
         <a href="#cara-kerja" class="nav-link">Cara Kerja</a>
         <a href="#simulasi-waktu" class="nav-link">Hemat Waktu</a>
         <button type="button" id="open-privacy-nav">Kebijakan Privasi</button>
@@ -678,13 +794,13 @@
               </div>
               <span class="sim-badge">Data Simulasi</span>
             </div>
-            <div class="sim-tabs" role="tablist" style="grid-template-columns: repeat(4, 1fr);">
-              <button type="button" class="sim-tab active" data-mode="teks" role="tab" aria-selected="true" style="font-size:0.78rem;padding:9px 4px;min-height:44px;">Chat Teks</button>
-              <button type="button" class="sim-tab" data-mode="foto" role="tab" aria-selected="false" style="font-size:0.78rem;padding:9px 4px;min-height:44px;">Foto Nota</button>
-              <button type="button" class="sim-tab" data-mode="vn" role="tab" aria-selected="false" style="font-size:0.78rem;padding:9px 4px;min-height:44px;">Suara</button>
-              <button type="button" class="sim-tab" data-mode="video" role="tab" aria-selected="false" style="font-size:0.78rem;padding:9px 4px;min-height:44px;">Video</button>
+            <div class="sim-tabs" role="tablist" aria-label="Pilih contoh pesan">
+              <button type="button" class="sim-tab active" data-mode="teks" role="tab" aria-selected="true" aria-controls="wa-sim-output" style="font-size:0.78rem;padding:9px 4px;min-height:44px;">Chat Teks</button>
+              <button type="button" class="sim-tab" data-mode="foto" role="tab" aria-selected="false" aria-controls="wa-sim-output" style="font-size:0.78rem;padding:9px 4px;min-height:44px;">Foto Nota</button>
+              <button type="button" class="sim-tab" data-mode="vn" role="tab" aria-selected="false" aria-controls="wa-sim-output" style="font-size:0.78rem;padding:9px 4px;min-height:44px;">Suara</button>
+              <button type="button" class="sim-tab" data-mode="video" role="tab" aria-selected="false" aria-controls="wa-sim-output" style="font-size:0.78rem;padding:9px 4px;min-height:44px;">Video</button>
             </div>
-            <div class="wa-body" id="wa-sim-output"></div>
+            <div class="wa-body" id="wa-sim-output" role="tabpanel" tabindex="0" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -731,7 +847,7 @@
         </div>
 
         <div class="calc-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <div class="calc-heading">
             <strong style="font-family:'Plus Jakarta Sans',sans-serif;">Simulasi Waktu Rekap Malam</strong>
             <span style="font-size:0.75rem; font-weight:700; color:var(--emerald); background:var(--emerald-soft); padding:4px 10px; border-radius:999px;">Data Simulasi</span>
           </div>
@@ -763,7 +879,7 @@
     </section>
 
     <!-- KEPERCAYAAN & PRIVASI -->
-    <section class="band band-alt">
+    <section class="band band-alt" id="section-privasi">
       <div class="container trust-grid">
         <div>
           <img src="../assets/img_3.jpg" alt="Ilustrasi Nadia Catat Kas Harian dari Chat" class="trust-banner" loading="lazy" decoding="async" width="1344" height="756" />
@@ -789,6 +905,16 @@
       </div>
     </section>
   </main>
+
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Navigasi halaman">
+    <a href="#beranda" data-mobile-nav="beranda" aria-current="page"><span class="mobile-nav-icon" aria-hidden="true">⌂</span><span>Beranda</span></a>
+    <a href="#cara-kerja" data-mobile-nav="cara-kerja"><span class="mobile-nav-icon" aria-hidden="true">↗</span><span>Alur</span></a>
+    <a href="#simulasi-waktu" data-mobile-nav="simulasi-waktu"><span class="mobile-nav-icon" aria-hidden="true">◷</span><span>Simulasi</span></a>
+    <button type="button" id="mobile-privacy-btn"><span class="mobile-nav-icon" aria-hidden="true">⌑</span><span>Privasi</span></button>
+  </nav>
+  <a class="mobile-fab" href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" target="_blank" rel="noopener noreferrer" aria-label="Tanya Nadia melalui WhatsApp">
+    <span aria-hidden="true">✦</span><span>Tanya Nadia</span>
+  </a>
 
   <!-- PRIVACY VIEW -->
   <section id="privacy-view" aria-label="Kebijakan Privasi">
@@ -905,6 +1031,15 @@
           btn.setAttribute("aria-selected", "true");
           renderSim(btn.dataset.mode);
         });
+        btn.addEventListener("keydown", event => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          const direction = event.key === "ArrowRight" ? 1 : -1;
+          const index = Array.from(tabs).indexOf(btn);
+          const next = tabs[(index + direction + tabs.length) % tabs.length];
+          next.focus();
+          next.click();
+        });
       });
       renderSim("teks");
 
@@ -938,17 +1073,28 @@
       const privacyView = document.getElementById("privacy-view");
       const mainNav = document.getElementById("main-nav");
       const menuToggle = document.getElementById("menu-toggle");
+      const header = document.querySelector("header");
+      const fab = document.querySelector(".mobile-fab");
+
+      function setMenuOpen(open) {
+        mainNav.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+        menuToggle.textContent = open ? "Tutup" : "Menu";
+      }
 
       function showPrivacy() {
         homeView.style.display = "none";
         privacyView.style.display = "block";
-        mainNav.classList.remove("open");
+        document.body.classList.add("is-privacy-view");
+        setMenuOpen(false);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function showHome() {
         privacyView.style.display = "none";
         homeView.style.display = "block";
-        mainNav.classList.remove("open");
+        document.body.classList.remove("is-privacy-view");
+        setMenuOpen(false);
       }
 
       document.getElementById("open-privacy-nav").addEventListener("click", showPrivacy);
@@ -961,14 +1107,73 @@
       document.getElementById("brand-home").addEventListener("click", () => {
         showHome();
       });
-      document.querySelectorAll(".nav-link").forEach(a => {
+      document.querySelectorAll("#main-nav a").forEach(a => {
         a.addEventListener("click", () => {
-          showHome();
+          if (a.classList.contains("nav-link")) showHome();
+          else setMenuOpen(false);
         });
       });
       menuToggle.addEventListener("click", () => {
-        mainNav.classList.toggle("open");
+        setMenuOpen(!mainNav.classList.contains("open"));
       });
+      document.getElementById("mobile-privacy-btn").addEventListener("click", showPrivacy);
+      document.querySelectorAll("[data-mobile-nav]").forEach(link => {
+        link.addEventListener("click", showHome);
+      });
+      document.addEventListener("click", event => {
+        if (mainNav.classList.contains("open") &&
+            !event.target.closest("#main-nav, #menu-toggle")) setMenuOpen(false);
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && mainNav.classList.contains("open")) {
+          setMenuOpen(false);
+          menuToggle.focus();
+        }
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 860) setMenuOpen(false);
+      }, { passive: true });
+
+      let previousY = window.scrollY;
+      let scrollScheduled = false;
+      function updateScrollChrome() {
+        const currentY = window.scrollY;
+        header.classList.toggle("is-scrolled", currentY > 20);
+        if (currentY <= 20) {
+          fab.classList.add("is-hidden");
+        } else if (currentY < previousY - 2) {
+          fab.classList.remove("is-hidden");
+        } else if (currentY > previousY + 2) {
+          fab.classList.add("is-hidden");
+        }
+        previousY = currentY;
+        scrollScheduled = false;
+      }
+      fab.classList.add("is-hidden");
+      window.addEventListener("scroll", () => {
+        if (scrollScheduled) return;
+        scrollScheduled = true;
+        window.requestAnimationFrame(updateScrollChrome);
+      }, { passive: true });
+      updateScrollChrome();
+
+      if ("IntersectionObserver" in window) {
+        const sections = ["beranda", "cara-kerja", "simulasi-waktu", "section-privasi"]
+          .map(id => document.getElementById(id));
+        const observer = new IntersectionObserver(entries => {
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => Math.abs(a.boundingClientRect.top - 124) - Math.abs(b.boundingClientRect.top - 124));
+          if (!visible.length) return;
+          const activeId = visible[0].target.id === "section-privasi" ? "mobile-privacy-btn" : visible[0].target.id;
+          document.querySelectorAll("[data-mobile-nav], #mobile-privacy-btn").forEach(item => {
+            const active = item.dataset.mobileNav === activeId || item.id === activeId;
+            if (active) item.setAttribute("aria-current", "page");
+            else item.removeAttribute("aria-current");
+          });
+        }, { rootMargin: "-124px 0px -55% 0px", threshold: 0 });
+        sections.forEach(section => section && observer.observe(section));
+      }
     })();
   </script>
 </body>
