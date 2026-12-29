@@ -672,6 +672,27 @@
     update();
   }
 
+  function setupFabScrollBehavior() {
+    const fab = qs('.fab');
+    if (!fab) return;
+    let previousY = window.scrollY;
+    let scheduled = false;
+    const update = () => {
+      const currentY = window.scrollY;
+      if (currentY <= 20) fab.classList.remove('is-hidden');
+      else if (currentY > previousY + 2) fab.classList.add('is-hidden');
+      else if (currentY < previousY - 2) fab.classList.remove('is-hidden');
+      previousY = currentY;
+      scheduled = false;
+    };
+    if (previousY > 20) fab.classList.add('is-hidden');
+    window.addEventListener('scroll', () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(update);
+    }, { passive: true });
+  }
+
   function getPaletteResults(query) {
     const q = query.trim().toLowerCase();
     const base = [
@@ -904,6 +925,7 @@
     updateNetworkBanner();
     bindGlobalEvents();
     setupStickyHeader();
+    setupFabScrollBehavior();
     setupSheetSwipe();
     setupPullToRefresh();
     renderCards();
