@@ -121,6 +121,7 @@
     paletteIndex: 0,
     lastUndo: null,
     toastTimer: null,
+    toastDismissTimer: null,
     isRefreshing: false,
     contextTargetId: null,
     sheetOpen: false,
@@ -160,6 +161,10 @@
     const el = qs('#toast');
     if (!el) return;
     clearTimeout(state.toastTimer);
+    clearTimeout(state.toastDismissTimer);
+    el.classList.remove('is-dismissing');
+    el.style.transform = '';
+    el.style.opacity = '';
     state.lastUndo = undoFn;
     el.innerHTML = '';
 
@@ -579,23 +584,92 @@
   }
 
   function triggerRefresh() {
+    if (state.isRefreshing) return;
     const indicator = qs('#ptr-indicator');
+    const list = qs('#bento-list');
     state.isRefreshing = true;
     if (indicator) {
+      indicator.classList.add('is-refreshing');
       indicator.style.transform = 'translate(-50%, 12px)';
       indicator.style.opacity = '1';
       indicator.textContent = 'Memperbarui…';
     }
+    list?.setAttribute('aria-busy', 'true');
     renderSkeleton();
     setTimeout(() => {
       state.isRefreshing = false;
       if (indicator) {
+        indicator.classList.remove('is-refreshing');
         indicator.style.transform = 'translate(-50%, -48px)';
         indicator.style.opacity = '0';
       }
+      list?.removeAttribute('aria-busy');
       renderCards();
       showToast('Etalase diperbarui');
     }, 520);
+  }
+
+  function setupToastSwipe() {
+    const toast = qs('#toast');
+    if (!toast) return;
+    let startX = 0;
+    let startY = 0;
+    let deltaX = 0;
+    let tracking = false;
+
+    toast.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' || e.target.closest('button')) return;
+      startX = e.clientX;
+      startY = e.clientY;
+      deltaX = 0;
+      tracking = true;
+    });
+    toast.addEventListener('pointermove', (e) => {
+      if (!tracking) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) < Math.abs(dy)) return;
+      deltaX = dx;
+      toast.style.transform = `translate3d(${dx}px, 0, 0)`;
+      toast.style.opacity = String(Math.max(0.15, 1 - Math.abs(dx) / 180));
+    });
+    const finish = () => {
+      if (!tracking) return;
+      tracking = false;
+      if (Math.abs(deltaX) > 72) {
+        clearTimeout(state.toastTimer);
+        toast.classList.add('is-dismissing');
+        toast.style.transform = `translate3d(${deltaX < 0 ? '-100%' : '100%'}, 0, 0)`;
+        toast.style.opacity = '0';
+        state.lastUndo = null;
+        state.toastDismissTimer = setTimeout(() => {
+          toast.classList.remove('is-open', 'is-dismissing');
+          toast.style.transform = '';
+          toast.style.opacity = '';
+        }, 220);
+      } else {
+        toast.style.transform = '';
+        toast.style.opacity = '';
+      }
+    };
+    toast.addEventListener('pointerup', finish);
+    toast.addEventListener('pointercancel', finish);
+  }
+
+  function setupStickyHeader() {
+    const header = qs('.topbar');
+    if (!header) return;
+    let scheduled = false;
+    const update = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 20);
+      scheduled = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(update);
+    }, { passive: true });
+    update();
   }
 
   function getPaletteResults(query) {
@@ -756,6 +830,7 @@
     qs('#sheet-overlay')?.addEventListener('click', closeSheet);
     qs('#sheet-close-btn')?.addEventListener('click', closeSheet);
     qs('#retry-btn')?.addEventListener('click', () => { updateNetworkBanner(); triggerRefresh(); });
+    setupToastSwipe();
     qs('#ctx-open')?.addEventListener('click', () => {
       if (state.contextTargetId) selectItem(state.contextTargetId, window.matchMedia('(max-width: 900px)').matches);
       closeContextMenu();
@@ -828,6 +903,7 @@
     updateSavedBadges();
     updateNetworkBanner();
     bindGlobalEvents();
+    setupStickyHeader();
     setupSheetSwipe();
     setupPullToRefresh();
     renderCards();
