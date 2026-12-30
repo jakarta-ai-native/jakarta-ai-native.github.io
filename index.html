@@ -1,201 +1,158 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self' https://wa.me https://t.me">
-  <title>Jakarta AI Native — Etalase Resmi</title>
-  <meta name="description" content="Etalase Jakarta AI Native. Saat ini membuka akses pilot terkendali untuk Nadia, asisten pencatatan transaksi UMKM.">
-  <link rel="stylesheet" href="app.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+<title>Jakarta AI Native (JAN) — Ekosistem Produk AI Praktis Indonesia</title>
+<style>
+  :root {
+    --bg: #FBF8F1;
+    --surface: #FFFFFF;
+    --sand: #F2ECE0;
+    --emerald: #0F5C4D;
+    --deep: #093B31;
+    --amber: #F5B942;
+    --text: #1B2A26;
+    --muted: #5A6B65;
+    --border: #E2DAC8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .gate-bar { background: var(--deep); color: #FBF8F1; padding: 8px 16px; font-size: 12px; text-align: center; }
+  .gate-bar span { background: var(--amber); color: var(--deep); font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; font-size: 11px; }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+  .brand { font-size: 18px; font-weight: 800; color: var(--deep); text-decoration: none; }
+  .brand em { font-style: normal; color: var(--emerald); }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 600; color: var(--deep); padding: 6px 10px; border-radius: 8px; }
+  .nav-links a:hover { background: var(--sand); }
+  .nav-links a.cta { background: var(--emerald); color: #fff; }
+  .nav-links a.cta:hover { background: var(--deep); }
+  .hero { padding: 56px 0 40px; }
+  .eyebrow { display: inline-block; background: var(--sand); color: var(--emerald); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
+  h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; color: var(--deep); max-width: 780px; }
+  .lead { font-size: 16.5px; color: var(--muted); max-width: 680px; margin: 16px 0 24px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 14px; padding: 11px 20px; border-radius: 10px; }
+  .btn-primary { background: var(--emerald); color: #fff; }
+  .btn-primary:hover { background: var(--deep); }
+  .btn-secondary { background: var(--surface); color: var(--deep); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--sand); }
+  section { padding: 28px 0 48px; }
+  h2 { font-size: 22px; color: var(--deep); margin-bottom: 8px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .card-tag { align-self: flex-start; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--sand); color: var(--deep); }
+  .card-tag.active { background: #ECFDF3; color: #067647; }
+  .card-tag.soon { background: #FFF3D1; color: #7A4F01; }
+  .card h3 { font-size: 19px; color: var(--deep); }
+  .card p { font-size: 14px; color: var(--muted); flex: 1; }
+  .card ul { margin-left: 18px; font-size: 13.5px; color: var(--text); }
+  .principles { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 36px 0; }
+  footer { padding: 26px 0 40px; font-size: 13px; color: var(--muted); }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+</style>
 </head>
 <body>
-  <div class="ptr-indicator" id="ptr-indicator" aria-live="polite">Tarik untuk muat ulang</div>
+  <div class="gate-bar">
+    <strong>Jakarta AI Native (JAN)</strong> · Portal Multi-Produk Resmi <span>Tahap Uji Internal</span>
+  </div>
 
-  <div class="app-shell">
-    <aside class="sidebar" aria-label="Navigasi utama">
-      <div class="sidebar-top">
-        <a href="index.html" class="brand" aria-label="Beranda Jakarta AI Native">
-          <span class="brand-mark" aria-hidden="true">J</span>
-          <span class="brand-text">Jakarta AI Native</span>
-        </a>
-        <button type="button" class="icon-btn tap-target" id="sidebar-toggle" aria-expanded="true" aria-label="Ciutkan sidebar" data-tooltip="Ciutkan ([)">
-          <span aria-hidden="true">☰</span>
-        </button>
-      </div>
-
-      <nav class="sidebar-nav" aria-label="Menu">
-        <button type="button" class="nav-item is-active tap-target" data-nav="beranda" aria-current="page" data-tooltip="Beranda">
-          <span class="nav-ico" aria-hidden="true">⌂</span>
-          <span class="nav-label">Beranda</span>
-        </button>
-        <button type="button" class="nav-item tap-target" data-nav="nadia" data-tooltip="Produk: Nadia">
-          <span class="nav-ico" aria-hidden="true">◆</span>
-          <span class="nav-label">Nadia (Pilot)</span>
-        </button>
-        <button type="button" class="nav-item tap-target" data-nav="tersimpan" data-tooltip="Tersimpan">
-          <span class="nav-ico" aria-hidden="true">★</span>
-          <span class="nav-label">Tersimpan</span>
-          <span class="nav-count" data-saved-count hidden>0</span>
-        </button>
-        <button type="button" class="nav-item tap-target" data-nav="panduan" data-tooltip="Panduan & FAQ">
-          <span class="nav-ico" aria-hidden="true">?</span>
-          <span class="nav-label">Panduan</span>
-        </button>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="./">Jakarta <em>AI Native</em></a>
+        <div class="nav-links">
+          <a href="#produk">Produk</a>
+          <a href="nadia/">Nadia</a>
+          <a href="pantau-medsos/">Pantau Medsos</a>
+          <a class="cta" href="pantau-medsos/">Buka Pantau Medsos</a>
+        </div>
       </nav>
+    </div>
+  </header>
 
-      <div class="sidebar-foot">
-        <div class="status-chip" title="Etalase hanya menampilkan produk siap pilot">
-          <span class="dot-live" aria-hidden="true"></span>
-          <span class="nav-label">Pilot: Nadia</span>
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Ridhwan • Pendiri Jakarta AI Native (JAN)</div>
+      <h1>Satu rumah perusahaan, banyak produk AI praktis yang langsung membantu kerja nyata.</h1>
+      <p class="lead">Jakarta AI Native (JAN) merancang alat kerja ringan, aman, dan dimiliki sepenuhnya oleh penggunanya sendiri — mulai dari asisten kasir usaha kecil hingga Pantau Medsos untuk kelola media sosial internal.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="nadia/">Lihat Produk: Nadia</a>
+        <a class="btn btn-secondary" href="pantau-medsos/">Buka Produk: Pantau Medsos</a>
+      </div>
+    </div>
+
+    <section id="produk">
+      <h2>Ekosistem Produk Jakarta AI Native (JAN)</h2>
+      <p style="font-size:14px;color:var(--muted);">Seluruh produk di bawah naungan satu domain dan satu standar keamanan &amp; privasi.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="card-tag soon">Produk 01 · Uji Internal</span>
+          <h3>Nadia — Asisten Kasir AI UMKM</h3>
+          <p>Produk dari Jakarta AI Native (JAN) yang membantu pemilik usaha mencatat pemasukan dan pengeluaran harian lewat pesan chat sederhana, langsung rapi di lembar kerja milik sendiri.</p>
+          <ul>
+            <li>Pencatatan cepat lewat teks, foto nota, dan pesan suara.</li>
+            <li>Data tetap milik pemilik usaha, bukan terkunci di aplikasi tertutup.</li>
+            <li>Tanpa perlu mengunduh aplikasi baru yang berat.</li>
+          </ul>
+          <a class="btn btn-primary" href="nadia/" style="align-self:flex-start;margin-top:8px;">Buka Halaman Nadia →</a>
+        </article>
+
+        <article class="card">
+          <span class="card-tag active">Produk 02 · Siap Dipakai Internal</span>
+          <h3>Pantau Medsos <small style="font-size:12px;font-weight:600;color:var(--muted);">(nama sementara)</small></h3>
+          <p>Pusat kalender konten, pengecekan kualitas naskah merek otomatis, bukti tautan tayang nyata, dan ringkasan performa kanal sosial untuk internal JAN.</p>
+          <ul>
+            <li>Kalender visual bulanan &amp; antrean lintas kanal.</li>
+            <li>Pemeriksa aturan merek &amp; etika label otomatis pra-tayang.</li>
+            <li>Pengolahan angka performa lokal langsung di peramban (Rp0).</li>
+          </ul>
+          <a class="btn btn-primary" href="pantau-medsos/" style="align-self:flex-start;margin-top:8px;">Buka Pantau Medsos →</a>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Produk Mendatang</span>
+          <h3>Modul Ekosistem JAN Berikutnya</h3>
+          <p>Arsitektur multi-halaman ini disiapkan agar produk baru Jakarta AI Native (JAN) dapat langsung ditambahkan sebagai sub-halaman mandiri tanpa membongkar situs utama.</p>
+          <ul>
+            <li>Struktur folder bersih &amp; siap GitHub Pages.</li>
+            <li>Pemisahan ruang kerja per produk &amp; per klien masa depan.</li>
+            <li>Tanpa ketergantungan skrip eksternal yang membebani perangkat.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="principles">
+    <div class="wrap">
+      <h2>Prinsip Produk Jakarta AI Native (JAN)</h2>
+      <div class="grid">
+        <div>
+          <h3>1. Kedaulatan Data</h3>
+          <p style="font-size:13.5px;color:var(--muted);">Seluruh dokumen, antrean, dan arsip disimpan dalam format terbuka sehingga mudah dicadangkan dan tidak mengunci pengguna.</p>
+        </div>
+        <div>
+          <h3>2. Ringan di HP &amp; Laptop</h3>
+          <p style="font-size:13.5px;color:var(--muted);">Antarmuka bersih tanpa ketergantungan pihak ketiga berlebih, cepat dibuka bahkan dengan jaringan sederhana.</p>
+        </div>
+        <div>
+          <h3>3. Aman &amp; Transparan</h3>
+          <p style="font-size:13.5px;color:var(--muted);">Setiap contoh angka ditandai <strong>Data Simulasi</strong>, dan setiap tayangan wajib memiliki bukti tautan nyata.</p>
         </div>
       </div>
-    </aside>
-
-    <div class="main-col" id="main-scroll">
-      <header class="topbar">
-        <div class="breadcrumb" aria-label="Lokasi halaman">
-          <span class="bc-root">Jakarta AI Native</span>
-          <span class="bc-sep" aria-hidden="true">/</span>
-          <span class="bc-current" id="breadcrumb-current">Beranda</span>
-        </div>
-
-        <button type="button" class="cmd-trigger tap-target" id="open-cmd-btn" aria-label="Buka pencarian cepat">
-          <span>Cari cepat…</span>
-          <kbd>⌘K</kbd>
-        </button>
-      </header>
-
-      <div class="error-banner" id="error-banner" role="alert" hidden>
-        <span>Koneksi terputus. Konten lokal tetap bisa dibaca.</span>
-        <button type="button" class="btn btn-secondary tap-target" id="retry-btn">Coba Lagi</button>
-      </div>
-
-      <main class="content">
-        <section class="hero" aria-labelledby="hero-title">
-          <div class="pill-badge">Etalase Resmi • 1 Produk Aktif</div>
-          <h1 id="hero-title">Satu sistem praktis untuk merapikan operasional harian UMKM.</h1>
-          <p class="hero-sub">Saat ini kami membuka akses <strong>pilot terkendali untuk Nadia</strong> — asisten pencatatan transaksi dari chat ke lembar kerja yang mudah diaudit.</p>
-          <div class="hero-actions">
-            <a href="nadia/index.html" class="btn btn-primary magnetic-btn tap-target">Lihat Halaman Nadia</a>
-            <a href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20coba%20gratis%207%20hari" class="btn btn-secondary tap-target" target="_blank" rel="noopener noreferrer">Tanya via WhatsApp</a>
-            <a href="https://t.me/Jakarta_AINativebot" class="btn btn-ghost tap-target" target="_blank" rel="noopener noreferrer">Telegram</a>
-          </div>
-        </section>
-
-        <section class="seg-wrap" aria-label="Ringkasan informasi">
-          <div class="segmented" role="tablist" aria-label="Pilih sudut pandang">
-            <div class="seg-thumb" aria-hidden="true"></div>
-            <button type="button" class="seg-btn is-active tap-target" role="tab" aria-selected="true" data-segment="ringkasan" aria-controls="segment-panel">Ringkasan</button>
-            <button type="button" class="seg-btn tap-target" role="tab" aria-selected="false" data-segment="alur" aria-controls="segment-panel">Alur Kerja</button>
-            <button type="button" class="seg-btn tap-target" role="tab" aria-selected="false" data-segment="batasan" aria-controls="segment-panel">Batasan</button>
-          </div>
-          <div class="seg-panel" id="segment-panel" role="tabpanel"></div>
-        </section>
-
-        <section class="workspace-section" aria-label="Modul Nadia">
-          <div class="pill-tabs" role="tablist" aria-label="Filter modul">
-            <button type="button" class="pill-tab is-active tap-target" role="tab" aria-selected="true" data-filter="semua" aria-controls="bento-list">Semua</button>
-            <button type="button" class="pill-tab tap-target" role="tab" aria-selected="false" data-filter="fitur" aria-controls="bento-list">Fitur Inti</button>
-            <button type="button" class="pill-tab tap-target" role="tab" aria-selected="false" data-filter="kanal" aria-controls="bento-list">Kanal</button>
-            <button type="button" class="pill-tab tap-target" role="tab" aria-selected="false" data-filter="keamanan" aria-controls="bento-list">Privasi & Kontrol</button>
-          </div>
-
-          <div class="split-view">
-            <div class="bento-grid" id="bento-list" aria-live="polite">
-              <div class="bento-card skeleton-card" aria-hidden="true"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div>
-              <div class="bento-card skeleton-card" aria-hidden="true"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div>
-              <div class="bento-card skeleton-card" aria-hidden="true"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div>
-              <div class="bento-card skeleton-card" aria-hidden="true"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div>
-            </div>
-
-            <aside class="detail-pane" aria-label="Detail modul">
-              <div id="detail-pane-body"></div>
-            </aside>
-          </div>
-        </section>
-
-        <section class="gallery-section" id="section-gallery" aria-labelledby="gallery-title">
-          <div class="section-head">
-            <h2 id="gallery-title">Gambaran Alur Nadia</h2>
-            <p class="muted">Geser horizontal untuk melihat 3 langkah singkat [Data Simulasi].</p>
-          </div>
-          <div class="snap-track" id="gallery-track"></div>
-        </section>
-
-        <section class="panduan-section" id="section-panduan" aria-labelledby="panduan-title">
-          <h2 id="panduan-title">Kejelasan Teknis & Tanya Jawab</h2>
-          <div class="accordion-list">
-            <details class="accordion" open>
-              <summary class="tap-target">Kenapa hanya Nadia yang tampil di etalase?</summary>
-              <div class="accordion-body">Kami menerapkan prinsip kejujuran produk: ide atau eksperimen R&D internal belum ditampilkan sampai lolos pengujian dan siap digunakan secara terkendali.</div>
-            </details>
-            <details class="accordion">
-              <summary class="tap-target">Bagaimana status jalur WhatsApp saat ini?</summary>
-              <div class="accordion-body">Fase pilot memakai jembatan pengujian terbatas (Baileys). Untuk penggunaan skala komersial resmi jangka panjang, sistem diarahkan ke Official WhatsApp Cloud API dan Telegram Bot API.</div>
-            </details>
-            <details class="accordion">
-              <summary class="tap-target">Apakah contoh transaksi di halaman ini data asli?</summary>
-              <div class="accordion-body">Bukan. Seluruh contoh tampilan alur pada etalase ini menggunakan label [Data Simulasi] untuk menjaga privasi pengguna pilot.</div>
-            </details>
-          </div>
-        </section>
-      </main>
     </div>
   </div>
 
-  <nav class="bottom-nav" aria-label="Navigasi bawah">
-    <button type="button" class="bnav-item is-active tap-target" data-nav="beranda" aria-current="page">
-      <span aria-hidden="true">⌂</span><span>Beranda</span>
-    </button>
-    <button type="button" class="bnav-item tap-target" data-nav="nadia">
-      <span aria-hidden="true">◆</span><span>Nadia</span>
-    </button>
-    <button type="button" class="bnav-item tap-target" data-nav="tersimpan">
-      <span aria-hidden="true">★</span><span>Tersimpan</span>
-      <span class="bnav-dot" data-saved-count hidden>0</span>
-    </button>
-    <button type="button" class="bnav-item tap-target" data-nav="panduan">
-      <span aria-hidden="true">?</span><span>Panduan</span>
-    </button>
-  </nav>
-
-  <a class="fab tap-target" href="https://wa.me/6281993352524?text=Halo%20Nadia%2C%20saya%20mau%20bertanya" target="_blank" rel="noopener noreferrer" aria-label="Mulai tanya Nadia via WhatsApp">
-    <span aria-hidden="true">✦</span>
-    <span class="fab-label">Tanya Nadia</span>
-  </a>
-
-  <div class="sheet-overlay" id="sheet-overlay" hidden></div>
-  <section class="bottom-sheet" id="bottom-sheet" role="dialog" aria-modal="true" aria-label="Detail modul" hidden>
-    <div class="sheet-handle-wrap" id="sheet-handle" aria-label="Geser ke bawah untuk menutup">
-      <div class="sheet-handle"></div>
+  <footer>
+    <div class="wrap foot-row">
+      <div><strong>Jakarta AI Native (JAN)</strong> · Ridhwan • Pendiri Jakarta AI Native (JAN)</div>
+      <div>Nadia &amp; Pantau Medsos adalah produk dari Jakarta AI Native (JAN).</div>
     </div>
-    <div class="sheet-content">
-      <button type="button" class="icon-btn tap-target sheet-close" id="sheet-close-btn" aria-label="Tutup panel">✕</button>
-      <div id="sheet-body"></div>
-    </div>
-  </section>
-
-  <div class="cmd-modal" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Command Palette" hidden>
-    <div class="cmd-backdrop" id="cmd-backdrop"></div>
-    <div class="cmd-box">
-      <input type="search" id="cmd-input" class="cmd-input" placeholder="Ketik perintah atau nama modul…" aria-label="Cari perintah atau modul" autocomplete="off">
-      <div class="cmd-results" id="cmd-results" role="listbox"></div>
-      <div class="cmd-foot">
-        <span>↑↓ Navigasi</span>
-        <span>↵ Pilih</span>
-        <span>Esc Tutup</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="context-menu" id="context-menu" role="menu" hidden>
-    <button type="button" role="menuitem" id="ctx-open">Lihat Detail</button>
-    <button type="button" role="menuitem" id="ctx-save"><span id="ctx-save-label">Simpan Modul</span></button>
-    <button type="button" role="menuitem" id="ctx-copy">Salin Tautan</button>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="app.js" defer></script>
+  </footer>
 </body>
 </html>
