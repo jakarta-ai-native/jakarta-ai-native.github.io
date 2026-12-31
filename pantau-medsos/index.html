@@ -15,182 +15,350 @@
     --amber: #F5B942;
     --text: #1B2A26;
     --muted: #5A6B65;
-    --danger: #B42318;
-    --danger-bg: #FEF3F2;
-    --ok: #067647;
-    --ok-bg: #ECFDF3;
-    --warn: #9A3412;
-    --warn-bg: #FFF7ED;
-    --info: #075985;
-    --info-bg: #E0F2FE;
     --border: #E2DAC8;
+    --ok-bg: #ECFDF3;
+    --ok-fg: #067647;
+    --warn-bg: #FFF3D1;
+    --warn-fg: #7A4F01;
+    --bad-bg: #FEF3F2;
+    --bad-fg: #B42318;
+    --info-bg: #EFF8FF;
+    --info-fg: #175CD3;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-  .gate-banner { background: var(--deep); color: #fff; padding: 9px 16px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; }
-  .pill { background: var(--amber); color: var(--deep); font-weight: 700; padding: 2px 9px; border-radius: 999px; font-size: 11px; }
-  .pill-sec { background: #1E5F52; color: #FBF8F1; border: 1px solid #4E8F81; font-weight: 700; padding: 2px 9px; border-radius: 999px; font-size: 11px; }
-  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 15px 18px; }
-  .wrap { max-width: 1220px; margin: 0 auto; }
-  .brand-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-  h1 { font-size: 20px; color: var(--deep); }
-  .sub { font-size: 12.5px; color: var(--muted); }
-  .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
-  .tab { border: 1px solid var(--border); background: var(--sand); color: var(--deep); padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-  .tab.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
-  main { padding: 18px 16px 48px; }
-  .grid-4 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 16px; }
-  .row-3 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-  .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  .kpi-val { font-size: 23px; font-weight: 700; color: var(--deep); margin-top: 3px; }
-  .kpi-note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-  .section { display: none; }
-  .section.active { display: block; }
-  h2 { font-size: 15.5px; color: var(--deep); margin-bottom: 8px; }
-  h3 { font-size: 13.5px; color: var(--deep); margin-bottom: 5px; }
-  label { display: block; font-size: 12px; font-weight: 600; margin: 9px 0 4px; color: var(--deep); }
-  input[type="text"], input[type="date"], input[type="url"], select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); font: inherit; font-size: 13px; color: var(--text); }
-  textarea { min-height: 100px; resize: vertical; }
-  .btn { border: none; border-radius: 8px; padding: 7px 13px; font-weight: 600; font-size: 12px; cursor: pointer; }
-  .btn-primary { background: var(--emerald); color: #fff; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 40px;
+  }
+  .top-bar {
+    background: var(--deep);
+    color: #FBF8F1;
+    padding: 8px 16px;
+    font-size: 12.5px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .top-bar a { color: var(--amber); font-weight: 700; text-decoration: none; }
+  .pill-sim {
+    background: var(--amber);
+    color: var(--deep);
+    font-weight: 700;
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0 10px;
+  }
+  .brand-title { font-size: 20px; font-weight: 800; color: var(--deep); }
+  .brand-title small { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .brand-sub { font-size: 12.5px; color: var(--muted); }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--deep);
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--emerald);
+    color: #FFFFFF;
+    border-color: var(--emerald);
+  }
+  main { padding-top: 20px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 24px; font-weight: 800; color: var(--deep); margin-top: 4px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-head h2 { font-size: 17px; color: var(--deep); }
+  .btn {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--emerald); color: #FFFFFF; }
   .btn-primary:hover { background: var(--deep); }
-  .btn-primary:disabled { background: #9BB4AD; cursor: not-allowed; }
-  .btn-ghost { background: var(--sand); color: var(--deep); border: 1px solid var(--border); }
-  .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECDCA; }
-  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
-  .b-sim { background: #FFF3D1; color: #7A4F01; }
+  .btn-soft { background: var(--sand); color: var(--deep); border-color: var(--border); }
+  .btn-outline { background: var(--surface); color: var(--deep); border-color: var(--border); }
+  .btn-danger { background: var(--bad-bg); color: var(--bad-fg); border-color: #FECDCA; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+  .cal-head { display: flex; align-items: center; gap: 8px; }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .cal-dow {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 4px 0;
+  }
+  .cal-cell {
+    min-height: 70px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 5px;
+    font-size: 11.5px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+  .cal-cell:hover:not(.empty) { border-color: var(--emerald); background: #FFFFFF; }
+  .cal-num { font-weight: 700; color: var(--deep); }
+  .dot-item {
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 5px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 600;
+  }
+  .dot-ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .dot-wait { background: var(--info-bg); color: var(--info-fg); }
+  .dot-draft { background: var(--sand); color: var(--deep); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 700; background: var(--bg); }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .b-wait { background: var(--info-bg); color: var(--info-fg); }
   .b-draft { background: var(--sand); color: var(--deep); }
-  .b-review { background: var(--info-bg); color: var(--info); }
-  .b-live { background: var(--ok-bg); color: var(--ok); border: 1px solid #ABEFC6; }
-  .b-ok { background: var(--ok-bg); color: var(--ok); }
-  .b-fail { background: var(--danger-bg); color: var(--danger); }
-  .b-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #FED7AA; }
-  .lint-box { margin-top: 10px; padding: 11px; border-radius: 8px; font-size: 12.5px; }
-  .lint-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #ABEFC6; }
-  .lint-fail { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECDCA; }
-  .lint-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #FED7AA; }
-  .lint-box ul { margin: 5px 0 0 18px; }
-  .table-wrap { overflow-x: auto; margin-top: 10px; }
-  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { background: var(--sand); color: var(--deep); font-weight: 700; }
-  .cal-head { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; flex-wrap: wrap; gap: 8px; }
-  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-  .cal-dow { font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; padding: 4px; background: var(--sand); border-radius: 6px; }
-  .cal-day { min-height: 88px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 5px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
-  .cal-day:hover { border-color: var(--emerald); }
-  .cal-day.empty { background: transparent; border: 1px dashed #E8E1D3; cursor: default; }
-  .cal-num { font-size: 11px; font-weight: 700; color: var(--deep); }
-  .cal-item { font-size: 10.5px; padding: 2px 5px; border-radius: 5px; background: var(--surface); border-left: 3px solid var(--emerald); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cal-item.fail { border-left-color: var(--danger); background: var(--danger-bg); }
-  .cal-item.live { border-left-color: var(--ok); background: var(--ok-bg); }
-  .tpl-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
-  .arch-card { border-left: 4px solid var(--emerald); background: var(--bg); padding: 12px; border-radius: 8px; }
-  .check-item { display: flex; gap: 9px; align-items: flex-start; padding: 8px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
-  .check-item:last-child { border-bottom: none; }
-  .check-item input { margin-top: 3px; width: 15px; height: 15px; accent-color: var(--emerald); }
-  .muted { color: var(--muted); font-size: 11.5px; }
-  code { background: var(--sand); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
-  .actions-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; align-items: center; }
-  @media (max-width: 720px) { .cal-day { min-height: 62px; } .cal-item { font-size: 9.5px; } }
+  .b-warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  label { display: block; font-size: 12.5px; font-weight: 700; color: var(--deep); margin-bottom: 5px; }
+  input, select, textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-family: inherit;
+    background: #FFFFFF;
+    color: var(--text);
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  .tpl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .tpl {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tpl h3 { font-size: 14px; color: var(--deep); }
+  .tpl p { font-size: 12.5px; color: var(--muted); flex: 1; }
+  .check-box {
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 13px;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .check-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: #ABEFC6; }
+  .check-bad { background: var(--bad-bg); color: var(--bad-fg); border-color: #FECDCA; }
+  .note {
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+    border: 1px solid var(--amber);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    margin-bottom: 16px;
+  }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .filter-row select { width: auto; min-width: 140px; padding: 6px 10px; font-size: 12.5px; }
+  .bar-wrap { width: 100%; overflow-x: auto; }
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: var(--deep);
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+    z-index: 50;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 600px) {
+    .cal-cell { min-height: 52px; padding: 3px; }
+    .dot-item { font-size: 9px; padding: 1px 3px; }
+  }
 </style>
 </head>
 <body>
-  <div class="gate-banner">
-    <a href="../" style="color:#F5B942;font-weight:700;text-decoration:none;margin-right:8px;">← Portal JAN</a> 
-    <div><strong>JAKARTA AI NATIVE (JAN)</strong> · Medsos Studio v3 · Skema <code>jan.medsos.queue.v2</code> · Workspace: <code>jan-internal</code></div>
-    <div style="display:flex;gap:5px;flex-wrap:wrap;">
-      <span class="pill">HT-CEO-01: TAHAN SOFT LAUNCHING</span>
-      <span class="pill">FREEZE WA: KIRIM=0</span>
-      <span class="pill-sec">CSP: connect-src 'none'</span>
-    </div>
+  <div class="top-bar">
+    <div><a href="../">&larr; Portal Jakarta AI Native</a> &nbsp;&middot;&nbsp; <strong>Pantau Medsos</strong> (nama sementara)</div>
+    <span class="pill-sim">Uji Internal &middot; Data Simulasi</span>
   </div>
 
   <header>
     <div class="wrap">
-      <div class="brand-row">
+      <div class="head-row">
         <div>
-          <h1>Pantau Medsos <span class="badge b-ok">Metricool Khusus JAN</span></h1>
-          <div class="sub">Kalender visual, Brand-Lint WC-21, Live URL Proof, analitik CSV lokal, bank template, token circuit breaker &amp; siap skala 2026–2036 (Rp0)</div>
+          <div class="brand-title">Pantau Medsos <small>(nama sementara)</small></div>
+          <div class="brand-sub">Atur jadwal konten, cek kelayakan teks merek, dan pantau performa kanal sosial di satu tempat.</div>
         </div>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;">
-          <input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none" onchange="importQueueJSON(event)">
-          <button class="btn btn-ghost" onclick="document.getElementById('jsonImportInput').click()">Impor JSON v2</button>
-          <button class="btn btn-ghost" onclick="exportQueueJSON()">Ekspor JSON v2</button>
-          <button class="btn btn-ghost" onclick="exportQueueCSV()">Ekspor CSV Aman</button>
-          <button class="btn btn-ghost" onclick="resetAll()">Reset Contoh</button>
-        </div>
+        <button class="btn btn-primary" id="btnQuickNew">+ Tulis Konten</button>
       </div>
-      <div class="tabs">
-        <button class="tab active" onclick="switchTab('calendar', this)">1. Kalender &amp; Antrean</button>
-        <button class="tab" onclick="switchTab('composer', this)">2. Komposer + WC-21 + Template</button>
-        <button class="tab" onclick="switchTab('analytics', this)">3. Analitik CSV Lokal</button>
-        <button class="tab" onclick="switchTab('tokens', this)">4. Token &amp; Circuit Breaker</button>
-        <button class="tab" onclick="switchTab('arch', this)">5. Kompetitor &amp; Arsitektur 2026–2036</button>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="jadwal">Jadwal &amp; Antrean</button>
+        <button class="tab" data-tab="tulis">Tulis Konten</button>
+        <button class="tab" data-tab="performa">Ringkasan Performa</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="grid-4">
-      <div class="card" style="margin:0;">
-        <div class="kpi-label">Total Antrean</div>
-        <div class="kpi-val" id="kpiTotal">0</div>
-        <div class="kpi-note">Workspace <code>jan-internal</code></div>
-      </div>
-      <div class="card" style="margin:0;">
-        <div class="kpi-label">Tayang Terverifikasi</div>
-        <div class="kpi-val" id="kpiVerified" style="color:var(--ok);">0</div>
-        <div class="kpi-note">Allowlist <code>https://</code> resmi</div>
-      </div>
-      <div class="card" style="margin:0;">
-        <div class="kpi-label">Diblokir WC-21</div>
-        <div class="kpi-val" id="kpiFail" style="color:var(--danger);">0</div>
-        <div class="kpi-note">Fail-closed pra-tayang</div>
-      </div>
-      <div class="card" style="margin:0;">
-        <div class="kpi-label">Alert Token (&lt;14 Hari)</div>
-        <div class="kpi-val" id="kpiTokenAlert" style="color:var(--warn);">0</div>
-        <div class="kpi-note">Circuit breaker otomatis</div>
-      </div>
+    <div class="note">
+      <strong>Catatan:</strong> Aplikasi ini berjalan langsung di peramban Anda (tanpa biaya tambahan dan tanpa mengirim data ke luar). Angka awal dan daftar contoh ditandai <strong>Data Simulasi</strong>. Status <strong>Sudah Tayang</strong> hanya aktif bila ada tautan publik nyata.
     </div>
 
-    <!-- TAB 1: KALENDER & ANTREAN -->
-    <section id="tab-calendar" class="section active">
-      <div class="card">
-        <div class="cal-head">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <button class="btn btn-ghost" onclick="shiftMonth(-1)">&larr;</button>
-            <h2 id="calTitle" style="margin:0;">Desember 2026</h2>
-            <button class="btn btn-ghost" onclick="shiftMonth(1)">&rarr;</button>
-          </div>
-          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
-            <select id="filterPlatform" onchange="renderAllQueueViews()" style="width:auto;">
-              <option value="ALL">Semua Kanal</option>
-              <option value="Instagram">Instagram</option>
-              <option value="Facebook Page">Facebook Page</option>
-              <option value="TikTok">TikTok</option>
-              <option value="YouTube Shorts">YouTube Shorts</option>
-            </select>
-            <button class="btn btn-primary" onclick="switchTab('composer', document.querySelectorAll('.tab')[1])">+ Draf Baru</button>
-          </div>
-        </div>
-        <p class="muted" style="margin-bottom:8px;">Klik tanggal mana pun di kalender untuk langsung membuat draf pada tanggal tersebut.</p>
-        <div class="cal-grid" id="calGrid"></div>
+    <!-- TAB 1: JADWAL & ANTREAN -->
+    <section class="panel active" id="panel-jadwal">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Total Konten</div><div class="kpi-val" id="kpiTotal">0</div></div>
+        <div class="kpi"><div class="kpi-label">Sudah Tayang</div><div class="kpi-val" id="kpiLive">0</div></div>
+        <div class="kpi"><div class="kpi-label">Terjadwal</div><div class="kpi-val" id="kpiSched">0</div></div>
+        <div class="kpi"><div class="kpi-label">Draf</div><div class="kpi-val" id="kpiDraft">0</div></div>
       </div>
 
       <div class="card">
-        <h2>Tabel Antrean &amp; Live URL Proof <span class="badge b-sim">Data Contoh = Data Simulasi</span></h2>
+        <div class="card-head">
+          <h2>Kalender Konten</h2>
+          <div class="cal-head">
+            <button class="btn btn-outline btn-sm" id="btnPrevMonth">&larr;</button>
+            <strong id="monthLabel" style="min-width:128px;text-align:center;color:var(--deep);">Desember 2026</strong>
+            <button class="btn btn-outline btn-sm" id="btnNextMonth">&rarr;</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calDow"></div>
+        <div class="cal-grid" id="calBody" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Daftar Antrean Konten</h2>
+          <div class="filter-row">
+            <select id="filterChannel" aria-label="Saring kanal">
+              <option value="ALL">Semua Kanal</option>
+              <option value="Instagram">Instagram</option>
+              <option value="TikTok">TikTok</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Threads">Threads</option>
+            </select>
+            <select id="filterStatus" aria-label="Saring status">
+              <option value="ALL">Semua Status</option>
+              <option value="Draf">Draf</option>
+              <option value="Terjadwal">Terjadwal</option>
+              <option value="Sudah Tayang">Sudah Tayang</option>
+            </select>
+            <button class="btn btn-soft btn-sm" id="btnReset">Kembalikan Contoh</button>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Tgl / Workspace</th>
-                <th>Kanal / Adapter</th>
-                <th>Judul, Varian &amp; Hash</th>
-                <th>WC-21</th>
-                <th>Status &amp; Bukti URL Live</th>
+                <th>Tanggal</th>
+                <th>Kanal</th>
+                <th>Judul &amp; Ringkasan</th>
+                <th>Status</th>
+                <th>Bukti Tautan</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -200,605 +368,563 @@
       </div>
     </section>
 
-    <!-- TAB 2: KOMPOSER + TEMPLATE -->
-    <section id="tab-composer" class="section">
+    <!-- TAB 2: TULIS KONTEN -->
+    <section class="panel" id="panel-tulis">
       <div class="card">
-        <h2>Bank Template Caption Patuh WC-21 (Siap Pakai)</h2>
-        <div class="row-3" id="templateBank"></div>
+        <div class="card-head"><h2>Template Siap Pakai</h2></div>
+        <div class="tpl-grid" id="tplGrid"></div>
       </div>
 
       <div class="card">
-        <h2>Komposer Skema <code>v2</code> + Validator WC-21 (Fail-Closed)</h2>
-        <div class="row-3">
-          <div>
-            <label for="cWorkspace">Workspace ID</label>
-            <input type="text" id="cWorkspace" value="jan-internal" oninput="runLiveLint()">
+        <div class="card-head"><h2>Form Konten Baru</h2></div>
+        <form id="postForm">
+          <div class="form-grid">
+            <div>
+              <label for="inChannel">Kanal</label>
+              <select id="inChannel">
+                <option value="Instagram">Instagram</option>
+                <option value="TikTok">TikTok</option>
+                <option value="YouTube">YouTube</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Threads">Threads</option>
+              </select>
+            </div>
+            <div>
+              <label for="inDate">Tanggal Rencana</label>
+              <input type="date" id="inDate" required>
+            </div>
+            <div>
+              <label for="inStatus">Status Awal</label>
+              <select id="inStatus">
+                <option value="Draf">Draf</option>
+                <option value="Terjadwal">Terjadwal</option>
+                <option value="Sudah Tayang">Sudah Tayang (wajib link)</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label for="cPlatform">Kanal Target</label>
-            <select id="cPlatform" onchange="checkAdapterGate()">
-              <option>Instagram</option>
-              <option>Facebook Page</option>
-              <option>TikTok</option>
-              <option>YouTube Shorts</option>
-            </select>
+
+          <div style="margin-bottom:12px;">
+            <label for="inTitle">Judul Singkat</label>
+            <input type="text" id="inTitle" placeholder="Contoh: Tips rapikan kas harian warung" required>
           </div>
-          <div>
-            <label for="cAdapter">Adapter Distribusi</label>
-            <select id="cAdapter">
-              <option value="manual_review">manual_review (Aktif Pilot Rp0)</option>
-              <option value="official_api" disabled>official_api (TERKUNCI HT-CEO-01)</option>
-              <option value="a2a_agent" disabled>a2a_agent (TERKUNCI HT-CEO-01)</option>
-            </select>
+
+          <div style="margin-bottom:12px;">
+            <label for="inCaption">Teks Caption</label>
+            <textarea id="inCaption" placeholder="Tulis pesan dengan bahasa sederhana dan mudah dipahami..." required></textarea>
           </div>
-        </div>
-        <div class="row-3">
-          <div>
-            <label for="cDate">Tanggal Review / Jadwal</label>
-            <input type="date" id="cDate">
+
+          <div style="margin-bottom:12px;">
+            <label for="inUrl">Tautan Tayang Nyata (opsional untuk draf, wajib jika Sudah Tayang)</label>
+            <input type="url" id="inUrl" placeholder="https://www.instagram.com/p/...">
           </div>
-          <div>
-            <label for="cVariant">Tag Varian A/B (WC-10)</label>
-            <input type="text" id="cVariant" placeholder="Contoh: reels_edukasi_01">
+
+          <div id="checkBox" class="check-box">Pengecekan otomatis akan muncul saat Anda mengetik caption.</div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+            <button type="submit" class="btn btn-primary">Simpan ke Jadwal</button>
+            <button type="button" class="btn btn-soft" id="btnClearForm">Kosongkan Form</button>
           </div>
-          <div>
-            <label for="cSha">Hash SHA-256 (opsional)</label>
-            <input type="text" id="cSha" placeholder="64 hex dari vault_manifest.json">
-          </div>
-        </div>
-        <label for="cTitle">Judul Postingan</label>
-        <input type="text" id="cTitle" placeholder="Contoh: Nadia — Pencatatan Kas UMKM">
-        <label for="cCopy">Naskah Caption / Lower-Third</label>
-        <textarea id="cCopy" oninput="runLiveLint()" placeholder="Tulis caption... Validator otomatis mengecek Ridhwan, hierarki JAN, larangan jargon, SLA 24 jam, AI Talent & Data Simulasi."></textarea>
-        <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:9px;font-size:12.5px;">
-          <label style="display:flex;align-items:center;gap:6px;margin:0;font-weight:500;"><input type="checkbox" id="cDemo" onchange="runLiveLint()"> Mengandung angka contoh/demo</label>
-          <label style="display:flex;align-items:center;gap:6px;margin:0;font-weight:500;"><input type="checkbox" id="cAiHost" onchange="runLiveLint()"> Menampilkan Nadia (AI Host)</label>
-        </div>
-        <div id="liveLint" class="lint-box lint-ok">Siap memvalidasi copy terhadap aturan WC-21, CE-15, CE-16, dan Gate 9B.</div>
-        <div id="adapterGateBox" class="lint-box lint-ok" style="display:none;"></div>
-        <div class="actions-bar">
-          <button class="btn btn-primary" onclick="saveDraft()">Simpan ke Kalender &amp; Antrean</button>
-          <button class="btn btn-danger" onclick="fillSampleFail()">Uji Contoh Melanggar</button>
-          <span class="muted">Auto-publish terkunci oleh <code>HT-CEO-01</code> + CSP <code>connect-src 'none'</code>.</span>
-        </div>
+        </form>
       </div>
     </section>
 
-    <!-- TAB 3: ANALITIK CSV LOKAL -->
-    <section id="tab-analytics" class="section">
-      <div class="card">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-          <h2 style="margin:0;">Analitik Performa Kanal <span class="badge b-sim">Contoh Awal = Data Simulasi</span></h2>
-          <div style="display:flex;gap:7px;flex-wrap:wrap;">
-            <input type="file" id="csvImportInput" accept=".csv,text/csv" style="display:none" onchange="importAnalyticsCSV(event)">
-            <button class="btn btn-primary" onclick="document.getElementById('csvImportInput').click()">Impor CSV Analitik</button>
-            <button class="btn btn-ghost" onclick="exportAnalyticsCSV()">Ekspor CSV Aman</button>
-          </div>
-        </div>
-        <p class="muted" style="margin-top:5px;">Format CSV: <code>date,platform,post_title,views,likes,comments,shares,saves,reach</code> — diproses 100% lokal di browser tanpa server eksternal.</p>
-        <div class="grid-4" style="margin-top:12px;margin-bottom:10px;">
-          <div class="arch-card"><div class="kpi-label">Total Views</div><div class="kpi-val" id="anViews">0</div></div>
-          <div class="arch-card"><div class="kpi-label">Total Engagement</div><div class="kpi-val" id="anEng">0</div></div>
-          <div class="arch-card"><div class="kpi-label">Engagement Rate</div><div class="kpi-val" id="anER">0%</div></div>
-          <div class="arch-card"><div class="kpi-label">Kanal Terbaik</div><div class="kpi-val" id="anTop" style="font-size:17px;">-</div></div>
-        </div>
-        <div id="anChart" style="margin-top:12px;"></div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Tanggal</th>
-                <th>Kanal</th>
-                <th>Judul Post</th>
-                <th>Views</th>
-                <th>Reach</th>
-                <th>Eng. (L/C/S/Sv)</th>
-                <th>ER%</th>
-              </tr>
-            </thead>
-            <tbody id="anBody"></tbody>
-          </table>
-        </div>
+    <!-- TAB 3: RINGKASAN PERFORMA -->
+    <section class="panel" id="panel-performa">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Total Tayangan</div><div class="kpi-val" id="mViews">0</div></div>
+        <div class="kpi"><div class="kpi-label">Total Interaksi</div><div class="kpi-val" id="mEngage">0</div></div>
+        <div class="kpi"><div class="kpi-label">Total Klik</div><div class="kpi-val" id="mClicks">0</div></div>
+        <div class="kpi"><div class="kpi-label">Rata-rata Interaksi</div><div class="kpi-val" id="mRate">0%</div></div>
       </div>
-    </section>
 
-    <!-- TAB 4: TOKEN HEALTH & CIRCUIT BREAKER -->
-    <section id="tab-tokens" class="section">
       <div class="card">
-        <h2>Kesehatan Token &amp; Circuit Breaker Proaktif <span class="badge b-sim">Tanggal Contoh = Data Simulasi</span></h2>
-        <p class="muted" style="margin-bottom:8px;">Peringatan aktif di <code>&lt;14 hari</code>. Jika <code>KEDALUWARSA</code> (&lt;=0 hari), circuit breaker otomatis <strong>OPEN</strong> dan menjeda adapter kanal terkait.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Kanal</th>
-                <th>Mode Saat Ini</th>
-                <th>Tanggal Kedaluwarsa</th>
-                <th>Status Token</th>
-                <th>Circuit Breaker</th>
-              </tr>
-            </thead>
-            <tbody id="tokenBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 5: KOMPETITOR & ARSITEKTUR -->
-    <section id="tab-arch" class="section">
-      <div class="card">
-        <h2>Pelacak 5 Kompetitor Utama (Terverifikasi Des 2026)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Platform</th>
-                <th>Harga Masuk</th>
-                <th>Kekuatan yang Di-upgrade JAN</th>
-                <th>Kelemahan yang Di-pivot JAN</th>
-              </tr>
-            </thead>
-            <tbody id="compBody"></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="card">
-        <h2>Roadmap Arsitektur 10 Tahun (2026–2036)</h2>
-        <div class="row-3">
-          <div class="arch-card">
-            <h3>Fase 1 · 2026–2027 (Aktif, Rp0)</h3>
-            <p class="muted">Dogfooding internal JAN: HTML/JSON/SQLite lokal, <code>manual_review</code>, WC-21, Live URL Proof, analitik CSV lokal, gate <code>HT-CEO-01</code> &amp; <code>FREEZE WA</code>.</p>
-          </div>
-          <div class="arch-card" style="border-left-color:var(--amber);">
-            <h3>Fase 2 · 2028–2031 (API &amp; Agen)</h3>
-            <p class="muted">Ganti adapter ke <code>official_api</code> pasca App Review &amp; izin CyberSecurity + integrasi agen internal tanpa bongkar skema.</p>
-          </div>
-          <div class="arch-card" style="border-left-color:var(--deep);">
-            <h3>Fase 3 · 2032–2036 (Multi-Tenant)</h3>
-            <p class="muted">Isolasi <code>workspace_id</code> penuh untuk UMKM &amp; agensi dengan harga flat/value-based dan provenansi C2PA.</p>
+        <div class="card-head">
+          <h2>Perbandingan Tayangan per Kanal <span class="pill-sim">Data Simulasi</span></h2>
+          <div class="filter-row">
+            <label class="btn btn-soft btn-sm" style="margin:0;cursor:pointer;">
+              Impor CSV
+              <input type="file" id="inCsv" accept=".csv,text/csv" style="display:none;">
+            </label>
+            <button class="btn btn-outline btn-sm" id="btnExportCsv">Unduh CSV</button>
+            <button class="btn btn-outline btn-sm" id="btnExportJson">Cadangkan Data</button>
+            <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;">
+              Pulihkan Data
+              <input type="file" id="inJson" accept=".json,application/json" style="display:none;">
+            </label>
           </div>
         </div>
-      </div>
-      <div class="card">
-        <h2>Checklist Kesiapan App Review</h2>
-        <div id="reviewChecklist"></div>
+        <div class="bar-wrap" id="chartArea"></div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;">
+          Format kolom CSV sederhana: <code>tanggal,kanal,tayangan,interaksi,klik</code>
+        </p>
       </div>
     </section>
   </main>
 
+  <div class="toast" id="toast"></div>
+
 <script>
-const RELEASE_GATES = Object.freeze({ 'HT-CEO-01': 'TAHAN SOFT LAUNCHING', FREEZE_WA: true });
-const K_POSTS = 'jan_medsos_v3_posts';
-const K_TOKENS = 'jan_medsos_v3_tokens';
-const K_ANALYTICS = 'jan_medsos_v3_analytics';
-const K_CHECK = 'jan_medsos_v3_check';
+(function () {
+  "use strict";
 
-const BANNED_JARGON = ['OCR', 'API', 'LLM', 'webhook', 'database'];
-const WORKSPACE_RE = /^[a-z0-9][a-z0-9_-]{1,31}$/;
-const SHA256_RE = /^[a-f0-9]{64}$/i;
-const MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-const DOW_ID = ['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+  const STORE_POSTS = "jan_pantau_medsos_posts_v1";
+  const STORE_METRICS = "jan_pantau_medsos_metrics_v1";
+  const ALLOWED_HOSTS = ["instagram.com", "www.instagram.com", "tiktok.com", "www.tiktok.com", "youtube.com", "www.youtube.com", "youtu.be", "facebook.com", "www.facebook.com", "threads.net", "www.threads.net"];
+  const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  const DOWS = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+  const BANNED_WORDS = ["ocr", "api", "llm", "webhook", "database", "24 jam"];
 
-const PLATFORM_HOSTS = Object.freeze({
-  'Instagram': ['instagram.com', 'www.instagram.com'],
-  'Facebook Page': ['facebook.com', 'www.facebook.com', 'fb.watch'],
-  'TikTok': ['tiktok.com', 'www.tiktok.com', 'vt.tiktok.com'],
-  'YouTube Shorts': ['youtube.com', 'www.youtube.com', 'youtu.be']
-});
-const TOKEN_MAP = Object.freeze({ 'Instagram':'ig', 'Facebook Page':'fb', 'TikTok':'tt', 'YouTube Shorts':'yt' });
+  const TEMPLATES = [
+    {
+      name: "Cerita Manfaat Nadia",
+      channel: "Instagram",
+      title: "Catat kas warung cukup dari chat",
+      caption: "Pemilik usaha tidak perlu pusing buka banyak aplikasi saat tutup toko. Cukup kirim catatan uang masuk dan belanja lewat chat, rekap langsung rapi. Nadia adalah produk dari Jakarta AI Native (JAN). Contoh tampilan memakai Data Simulasi."
+    },
+    {
+      name: "Video Demo Singkat",
+      channel: "TikTok",
+      title: "Demo pencatatan harian 1 menit",
+      caption: "Begini gambaran singkat mencatat penjualan dan belanja harian dengan Nadia, produk dari Jakarta AI Native (JAN). Video ini dibawakan Host Produk (AI Talent) dan menggunakan Data Simulasi."
+    },
+    {
+      name: "Tips Usaha Ringan",
+      channel: "Threads",
+      title: "Pisahkan uang usaha dan pribadi",
+      caption: "Kebiasaan sederhana paling berdampak bagi usaha kecil: bedakan uang dagang dan uang pribadi setiap hari. Ridhwan • Pendiri Jakarta AI Native (JAN)."
+    }
+  ];
 
-const TEMPLATES = [
-  {
-    name: 'Edukasi Pencatatan Kas UMKM',
-    platform: 'Instagram',
-    title: 'Nadia · Pencatatan Kas Rapi',
-    copy: 'Nadia · Host Produk (AI Talent) | Catat kas masuk & keluar cukup lewat pesan chat sederhana. Contoh transaksi Rp150.000 (Data Simulasi). Produk dari Jakarta AI Native (JAN) · Ridhwan • Pendiri Jakarta AI Native (JAN). #UMKM #PembukuanUMKM #JakartaAINative',
-    isDemo: true, isAiHost: true
-  },
-  {
-    name: 'Pengenalan Produk Nadia',
-    platform: 'TikTok',
-    title: 'Kenalan dengan Nadia (AI Host)',
-    copy: 'Kenalkan Nadia · Host Produk (AI Talent), asisten kasir AI untuk UMKM Indonesia. Ringan dipakai, data tersimpan rapi di lembar kerja Anda sendiri. Produk dari Jakarta AI Native (JAN). #Nadia #AsistenKasirAI #UMKMIndonesia',
-    isDemo: false, isAiHost: true
-  },
-  {
-    name: 'Refleksi Pendiri (Non-AI Host)',
-    platform: 'Facebook Page',
-    title: 'Catatan Membangun JAN dari Nol',
-    copy: 'Kami membangun sistem operasional ringan agar pemilik usaha fokus melayani pelanggan, bukan terjebak rekap manual tiap malam. Ridhwan • Pendiri Jakarta AI Native (JAN). #JakartaAINative #UMKMMaju',
-    isDemo: false, isAiHost: false
-  }
-];
+  const DEFAULT_POSTS = [
+    { id: "p1", date: "2026-12-04", channel: "Instagram", title: "Kenalkan Jakarta AI Native", caption: "Satu rumah produk praktis untuk usaha kecil. Contoh menggunakan Data Simulasi.", status: "Draf", url: "" },
+    { id: "p2", date: "2026-12-12", channel: "TikTok", title: "Cara catat kas tanpa ribet", caption: "Video demo dibawakan Host Produk (AI Talent) dengan contoh Data Simulasi.", status: "Terjadwal", url: "" },
+    { id: "p3", date: "2026-12-18", channel: "YouTube", title: "Ringkasan fitur Nadia untuk UMKM", caption: "Nadia adalah produk dari Jakarta AI Native (JAN). Contoh angka adalah Data Simulasi.", status: "Terjadwal", url: "" },
+    { id: "p4", date: "2026-12-27", channel: "Threads", title: "Catatan akhir tahun usaha kecil", caption: "Ridhwan • Pendiri Jakarta AI Native (JAN). Rapi kas harian membantu keputusan lebih tenang.", status: "Draf", url: "" }
+  ];
 
-const DEFAULT_POSTS = [
-  { id:'v3-1', workspace:'jan-internal', date:'2026-12-31', platform:'Instagram', adapter:'manual_review', variant:'reels_kas_01', sha:'pending_raw', title:'Nadia · Pencatatan Kas Rapi', copy:TEMPLATES[0].copy, isDemo:true, isAiHost:true, isSimulated:true, liveUrl:'', status:'REVIEW_INTERNAL' },
-  { id:'v3-2', workspace:'jan-internal', date:'2027-01-02', platform:'TikTok', adapter:'manual_review', variant:'tiktok_intro_01', sha:'pending_raw', title:'Kenalan dengan Nadia (AI Host)', copy:TEMPLATES[1].copy, isDemo:false, isAiHost:true, isSimulated:true, liveUrl:'', status:'REVIEW_INTERNAL' },
-  { id:'v3-3', workspace:'jan-internal', date:'2027-01-04', platform:'YouTube Shorts', adapter:'manual_review', variant:'neg_test_01', sha:'', title:'Contoh Draf Melanggar WC-21', copy:'Pakai OCR dan API otomatis oleh Ridwan. Layanan 24 jam Rp12.000.000.', isDemo:true, isAiHost:false, isSimulated:true, liveUrl:'', status:'DRAFT' }
-];
+  const DEFAULT_METRICS = [
+    { date: "2026-12-05", channel: "Instagram", views: 1240, engagement: 98, clicks: 34 },
+    { date: "2026-12-10", channel: "TikTok", views: 3180, engagement: 245, clicks: 62 },
+    { date: "2026-12-15", channel: "YouTube", views: 890, engagement: 64, clicks: 29 },
+    { date: "2026-12-20", channel: "Threads", views: 610, engagement: 52, clicks: 18 }
+  ];
 
-const DEFAULT_TOKENS = [
-  { id:'ig', platform:'Instagram Business', mode:'manual_review', expiry:'2027-02-15' },
-  { id:'fb', platform:'Facebook Page', mode:'manual_review', expiry:'2027-02-15' },
-  { id:'tt', platform:'TikTok Content API', mode:'video.upload (inbox)', expiry:'2027-01-08' },
-  { id:'yt', platform:'YouTube OAuth (Testing)', mode:'testing_7_days', expiry:'2027-01-03' }
-];
+  let posts = loadJson(STORE_POSTS, DEFAULT_POSTS);
+  let metrics = loadJson(STORE_METRICS, DEFAULT_METRICS);
+  let calYear = 2026;
+  let calMonth = 11; // Desember
 
-const DEFAULT_ANALYTICS = [
-  { date:'2026-12-28', platform:'Instagram', post_title:'Contoh Nadia 60s (Data Simulasi)', views:1420, likes:118, comments:19, shares:24, saves:41, reach:1150, isSimulated:true },
-  { date:'2026-12-28', platform:'TikTok', post_title:'Contoh Varian Kasual (Data Simulasi)', views:2890, likes:214, comments:31, shares:45, saves:62, reach:2410, isSimulated:true },
-  { date:'2026-12-29', platform:'YouTube Shorts', post_title:'Contoh Teaser UMKM (Data Simulasi)', views:960, likes:72, comments:8, shares:11, saves:18, reach:820, isSimulated:true },
-  { date:'2026-12-29', platform:'Facebook Page', post_title:'Contoh Rekap Kas (Data Simulasi)', views:640, likes:48, comments:14, shares:19, saves:12, reach:530, isSimulated:true }
-];
-
-const COMPETITORS = [
-  { name:'Metricool', price:'$0 Free / $20 Starter (5 brand) / $53 Adv', up:'Analitik ringkas & kalender 1 layar', pivot:'Status "published" palsu -> Live URL Proof; add-on X $10 -> Rp0 lokal & value tier' },
-  { name:'Buffer', price:'$0 (3 kanal) / $5/kanal/bln', up:'Antarmuka ringan & antrean rapi', pivot:'Analitik ringan -> impor CSV & hubungkan varian WC-10' },
-  { name:'Planable', price:'$33/workspace/bln', up:'Alur approval tanpa per-seat', pivot:'Add-on terpisah -> gate HT-CEO-01 & WC-21 bawaan' },
-  { name:'Hootsuite', price:'$99/user/bln (Adv $399)', up:'Agen AI & konektor jadwal', pivot:'Sangat mahal per seat -> skema terbuka lokal Rp0' },
-  { name:'Mixpost / Postiz', price:'Self-host / one-time', up:'Kedaulatan data penuh', pivot:'Setup 6–9 container berat -> single HTML + SQLite ringan' }
-];
-
-const REVIEW_ITEMS = [
-  { id:'meta-ig', label:'Meta Instagram API: siapkan izin resmi bisnis (~200 call/jam, 100 post/24 jam; review 5+ hari kerja).' },
-  { id:'meta-fb', label:'Meta Facebook Pages: izin halaman resmi JAN (~25 post/24 jam) + video demo singkat.' },
-  { id:'tiktok-api', label:'TikTok: mulai dari mode inbox (video.upload) atau siapkan audit video.publish.' },
-  { id:'yt-prod', label:'YouTube Data API v3: pindahkan OAuth dari Testing (token 7 hari) ke Production.' },
-  { id:'gate-ceo', label:'Gerbang Bisnis: cabut HT-CEO-01 hanya setelah >=5/7 hari aktif & keputusan GO resmi CyberSecurity.' }
-];
-
-function load(k, def) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : structuredClone(def); } catch { return structuredClone(def); } }
-function save(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
-function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-function csvCell(v) { const s = v == null ? '' : String(v); const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s; return '"' + safe.replace(/"/g, '""') + '"'; }
-
-let posts = load(K_POSTS, DEFAULT_POSTS);
-let tokens = load(K_TOKENS, DEFAULT_TOKENS);
-let analytics = load(K_ANALYTICS, DEFAULT_ANALYTICS);
-let calYear = 2026, calMonth = 11; // Dec 2026
-
-function validateLiveUrl(rawUrl, platform) {
-  const s = String(rawUrl || '').trim();
-  if (!s) return { ok:false, reason:'URL tayang belum diisi.' };
-  let parsed;
-  try { parsed = new URL(s); } catch { return { ok:false, reason:'Format URL tidak valid.' }; }
-  if (parsed.protocol !== 'https:') return { ok:false, reason:'Wajib protokol https://.' };
-  const host = parsed.hostname.toLowerCase();
-  if (!(PLATFORM_HOSTS[platform] || []).includes(host)) return { ok:false, reason:`Domain '${host}' bukan domain resmi ${platform}.` };
-  if (parsed.pathname.length < 3 || /0{7,}/.test(parsed.pathname) || /contoh-jan/i.test(parsed.pathname)) return { ok:false, reason:'URL tampak placeholder/simulasi.' };
-  return { ok:true, url:parsed.toString() };
-}
-
-function checkWC21(copy, isDemo, isAiHost, workspace) {
-  const errs = [];
-  const txt = String(copy || '');
-  if (workspace !== undefined && !WORKSPACE_RE.test(String(workspace || '').trim())) errs.push("Workspace ID tidak valid.");
-  if (/\bRidwan\b/i.test(txt)) errs.push("Ejaan salah 'Ridwan' (wajib: 'Ridhwan • Pendiri Jakarta AI Native (JAN)').");
-  if (/Pendiri\s+Nadia\s*(?:&|dan)\s*JAN/i.test(txt)) errs.push("Gunakan 'Produk dari Jakarta AI Native (JAN)'.");
-  if (/\b24\s*jam\b/i.test(txt)) errs.push("Hindari janji SLA '24 jam' (Gate 9B).");
-  for (const term of BANNED_JARGON) if (new RegExp('\\b' + term + '\\b', 'i').test(txt)) errs.push(`Jargon terlarang: '${term}'.`);
-  if (/testimoni\s+(pelanggan|user|pengguna)\s+nyata/i.test(txt)) errs.push("Host AI tidak boleh disebut testimoni pelanggan nyata.");
-  if (isAiHost && !txt.includes('Host Produk (AI Talent)')) errs.push("Wajib cantumkan 'Host Produk (AI Talent)'.");
-  if (isDemo && /(Rp\s?\d[\d.,]*|\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?%)/i.test(txt) && !txt.includes('Data Simulasi')) errs.push("Angka demo wajib berlabel 'Data Simulasi'.");
-  return errs;
-}
-
-function getTokenState(platform) {
-  const tok = tokens.find(t => t.id === TOKEN_MAP[platform]);
-  if (!tok) return { status:'UNKNOWN', days:0, open:false };
-  const days = Math.ceil((new Date(tok.expiry) - new Date()) / 86400000);
-  if (days <= 0) return { status:'KEDALUWARSA', days, open:true };
-  if (days <= 14) return { status:'PERINGATAN', days, open:false };
-  return { status:'AMAN', days, open:false };
-}
-
-function switchTab(name, btn) {
-  document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.add('active');
-  if (btn) btn.classList.add('active');
-}
-
-function shiftMonth(delta) {
-  calMonth += delta;
-  if (calMonth < 0) { calMonth = 11; calYear--; }
-  if (calMonth > 11) { calMonth = 0; calYear++; }
-  renderCalendar();
-}
-
-function openDraftForDate(isoDate) {
-  document.getElementById('cDate').value = isoDate;
-  switchTab('composer', document.querySelectorAll('.tab')[1]);
-}
-
-function renderCalendar() {
-  document.getElementById('calTitle').textContent = `${MONTHS_ID[calMonth]} ${calYear}`;
-  const filter = document.getElementById('filterPlatform').value;
-  const firstDow = (new Date(calYear, calMonth, 1).getDay() + 6) % 7; // Mon=0
-  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-  let html = DOW_ID.map(d => `<div class="cal-dow">${d}</div>`).join('');
-  for (let i = 0; i < firstDow; i++) html += `<div class="cal-day empty"></div>`;
-  for (let day = 1; day <= daysInMonth; day++) {
-    const iso = `${calYear}-${String(calMonth + 1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
-    const items = posts.filter(p => p.date === iso && (filter === 'ALL' || p.platform === filter));
-    const chips = items.map(p => {
-      const ok = checkWC21(p.copy, p.isDemo, p.isAiHost, p.workspace).length === 0;
-      const cls = !ok ? 'fail' : (p.status === 'VERIFIED_LIVE' ? 'live' : '');
-      return `<div class="cal-item ${cls}" title="${esc(p.platform + ': ' + p.title)}">${esc(p.platform.slice(0,2).toUpperCase())} · ${esc(p.title)}</div>`;
-    }).join('');
-    html += `<div class="cal-day" onclick="openDraftForDate('${iso}')"><span class="cal-num">${day}</span>${chips}</div>`;
-  }
-  document.getElementById('calGrid').innerHTML = html;
-}
-
-function renderQueue() {
-  const filter = document.getElementById('filterPlatform').value;
-  let failCount = 0, verifiedCount = 0;
-  const rows = posts.map(p => {
-    const errs = checkWC21(p.copy, p.isDemo, p.isAiHost, p.workspace || 'jan-internal');
-    if (errs.length) failCount++;
-    if (p.status === 'VERIFIED_LIVE' && validateLiveUrl(p.liveUrl, p.platform).ok) verifiedCount++;
-    return { p, errs };
-  });
-  document.getElementById('kpiTotal').textContent = posts.length;
-  document.getElementById('kpiFail').textContent = failCount;
-  document.getElementById('kpiVerified').textContent = verifiedCount;
-
-  const vis = rows.filter(r => filter === 'ALL' || r.p.platform === filter);
-  document.getElementById('queueBody').innerHTML = vis.map(({ p, errs }) => {
-    const ok = !errs.length;
-    const tokState = getTokenState(p.platform);
-    const shortSha = SHA256_RE.test(p.sha || '') ? p.sha.slice(0, 12) + '…' : (p.sha || '-');
-    const st = p.status === 'VERIFIED_LIVE' ? `<span class="badge b-live">VERIFIED_LIVE</span>` : (p.status === 'REVIEW_INTERNAL' ? `<span class="badge b-review">REVIEW_INTERNAL</span>` : `<span class="badge b-draft">DRAFT</span>`);
-    return `<tr>
-      <td>${esc(p.date)}<div class="muted"><code>${esc(p.workspace || 'jan-internal')}</code></div></td>
-      <td><strong>${esc(p.platform)}</strong>${tokState.open ? ' <span class="badge b-fail">CB: OPEN</span>' : ''}<div class="muted"><code>${esc(p.adapter || 'manual_review')}</code></div></td>
-      <td><strong>${esc(p.title)}</strong>${p.isSimulated ? ' <span class="badge b-sim">Data Simulasi</span>' : ''}<div class="muted">Varian: <code>${esc(p.variant || '-')}</code> · SHA: <code>${esc(shortSha)}</code></div>${ok ? '' : `<div style="color:var(--danger);font-size:11px;margin-top:3px;">${esc(errs[0])}</div>`}</td>
-      <td>${ok ? '<span class="badge b-ok">PASS</span>' : `<span class="badge b-fail">FAIL (${errs.length})</span>`}</td>
-      <td>${st}<input type="url" value="${esc(p.liveUrl || '')}" placeholder="Tempel https:// URL resmi ${esc(p.platform)}" style="margin-top:5px;padding:5px 7px;font-size:11.5px;" onchange="setLiveUrl('${esc(p.id)}', this.value)"></td>
-      <td style="white-space:nowrap;">
-        <button class="btn btn-primary" style="padding:4px 8px;font-size:11px;" ${ok ? '' : 'disabled'} onclick="verifyLive('${esc(p.id)}')">Verifikasi</button>
-        <button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" onclick="deletePost('${esc(p.id)}')">Hapus</button>
-      </td>
-    </tr>`;
-  }).join('') || `<tr><td colspan="6" class="muted" style="text-align:center;">Belum ada item.</td></tr>`;
-}
-
-function renderAllQueueViews() { renderCalendar(); renderQueue(); }
-
-function setLiveUrl(id, val) {
-  const p = posts.find(x => x.id === id); if (!p) return;
-  p.liveUrl = val.trim();
-  if (p.status === 'VERIFIED_LIVE' && !validateLiveUrl(p.liveUrl, p.platform).ok) p.status = 'REVIEW_INTERNAL';
-  save(K_POSTS, posts); renderAllQueueViews();
-}
-
-function verifyLive(id) {
-  const p = posts.find(x => x.id === id); if (!p) return;
-  if (checkWC21(p.copy, p.isDemo, p.isAiHost, p.workspace).length) return;
-  const check = validateLiveUrl(p.liveUrl, p.platform);
-  if (!check.ok) { alert(`Gagal verifikasi URL live: ${check.reason}`); return; }
-  p.liveUrl = check.url; p.status = 'VERIFIED_LIVE'; save(K_POSTS, posts); renderAllQueueViews();
-}
-
-function deletePost(id) { posts = posts.filter(x => x.id !== id); save(K_POSTS, posts); renderAllQueueViews(); }
-
-function renderTemplates() {
-  document.getElementById('templateBank').innerHTML = TEMPLATES.map((t, i) => `
-    <div class="tpl-card">
-      <strong>${esc(t.name)}</strong>
-      <div class="muted">${esc(t.platform)} · ${t.isAiHost ? 'AI Host' : 'Non-AI'}</div>
-      <div style="font-size:11.5px;color:var(--text);">${esc(t.copy.slice(0, 110))}…</div>
-      <button class="btn btn-ghost" onclick="useTemplate(${i})">Pakai Template</button>
-    </div>`).join('');
-}
-
-function useTemplate(i) {
-  const t = TEMPLATES[i];
-  document.getElementById('cPlatform').value = t.platform;
-  document.getElementById('cTitle').value = t.title;
-  document.getElementById('cCopy').value = t.copy;
-  document.getElementById('cDemo').checked = t.isDemo;
-  document.getElementById('cAiHost').checked = t.isAiHost;
-  runLiveLint(); checkAdapterGate();
-}
-
-function checkAdapterGate() {
-  const platform = document.getElementById('cPlatform').value;
-  const box = document.getElementById('adapterGateBox');
-  const tok = getTokenState(platform);
-  if (tok.open) { box.style.display='block'; box.className='lint-box lint-fail'; box.textContent=`Circuit Breaker OPEN untuk ${platform}: token kedaluwarsa (${tok.days} hari).`; }
-  else if (tok.status === 'PERINGATAN') { box.style.display='block'; box.className='lint-box lint-warn'; box.textContent=`Peringatan token ${platform}: tersisa ${tok.days} hari (<14 hari).`; }
-  else { box.style.display='none'; }
-}
-
-function runLiveLint() {
-  const errs = checkWC21(document.getElementById('cCopy').value, document.getElementById('cDemo').checked, document.getElementById('cAiHost').checked, document.getElementById('cWorkspace').value);
-  const box = document.getElementById('liveLint');
-  if (!errs.length) { box.className='lint-box lint-ok'; box.innerHTML='<strong>WC-21 PASS:</strong> Lolos aturan merek, jargon, label AI Talent, SLA, workspace_id, dan Data Simulasi.'; }
-  else { box.className='lint-box lint-fail'; box.innerHTML=`<strong>WC-21 FAIL (${errs.length} temuan):</strong><ul>${errs.map(e => `<li>${esc(e)}</li>`).join('')}</ul>`; }
-  return errs;
-}
-
-function saveDraft() {
-  const title = document.getElementById('cTitle').value.trim();
-  const copy = document.getElementById('cCopy').value.trim();
-  const workspace = document.getElementById('cWorkspace').value.trim() || 'jan-internal';
-  const sha = document.getElementById('cSha').value.trim();
-  if (!title || !copy) { alert('Isi judul dan naskah dulu.'); return; }
-  if (!WORKSPACE_RE.test(workspace)) { alert('Workspace ID tidak valid.'); return; }
-  if (sha && sha !== 'pending_raw' && !SHA256_RE.test(sha)) { alert('Hash SHA-256 harus 64 hex.'); return; }
-  const isDemo = document.getElementById('cDemo').checked;
-  const isAiHost = document.getElementById('cAiHost').checked;
-  const errs = checkWC21(copy, isDemo, isAiHost, workspace);
-  posts.unshift({
-    id: 'v3-' + Date.now(), workspace,
-    date: document.getElementById('cDate').value || new Date().toISOString().slice(0,10),
-    platform: document.getElementById('cPlatform').value,
-    adapter: 'manual_review',
-    variant: document.getElementById('cVariant').value.trim(),
-    sha, title, copy, isDemo, isAiHost, isSimulated: false, liveUrl: '',
-    status: !errs.length ? 'REVIEW_INTERNAL' : 'DRAFT'
-  });
-  save(K_POSTS, posts); renderAllQueueViews();
-  switchTab('calendar', document.querySelectorAll('.tab')[0]);
-}
-
-function fillSampleFail() {
-  document.getElementById('cTitle').value = 'Uji Negatif Policy';
-  document.getElementById('cCopy').value = 'Pendiri Nadia & JAN (Ridwan) pakai OCR, API, dan LLM 24 jam Rp12.000.000.';
-  document.getElementById('cDemo').checked = true; document.getElementById('cAiHost').checked = true;
-  runLiveLint();
-}
-
-function renderAnalytics() {
-  let totViews = 0, totEng = 0, totReach = 0;
-  const byPlat = {};
-  analytics.forEach(a => {
-    const eng = (a.likes||0) + (a.comments||0) + (a.shares||0) + (a.saves||0);
-    totViews += a.views || 0; totEng += eng; totReach += a.reach || 0;
-    byPlat[a.platform] = (byPlat[a.platform] || 0) + (a.views || 0);
-  });
-  const er = totReach > 0 ? ((totEng / totReach) * 100).toFixed(1) : '0.0';
-  const sorted = Object.entries(byPlat).sort((x,y) => y[1] - x[1]);
-  document.getElementById('anViews').textContent = totViews.toLocaleString('id-ID');
-  document.getElementById('anEng').textContent = totEng.toLocaleString('id-ID');
-  document.getElementById('anER').textContent = er + '%';
-  document.getElementById('anTop').textContent = sorted.length ? sorted[0][0] : '-';
-
-  const maxV = Math.max(1, ...sorted.map(x => x[1]));
-  const barH = 34;
-  const svgH = Math.max(40, sorted.length * barH + 10);
-  document.getElementById('anChart').innerHTML = sorted.length ? `<svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:720px;display:block;">
-    ${sorted.map(([plat, val], idx) => {
-      const y = idx * barH + 8;
-      const w = Math.max(4, Math.round((val / maxV) * 340));
-      return `<text x="0" y="${y+17}" font-size="12" fill="#1B2A26" font-weight="600">${esc(plat)}</text>
-              <rect x="130" y="${y+3}" width="${w}" height="20" rx="6" fill="#0F5C4D"/>
-              <text x="${138+w}" y="${y+17}" font-size="12" fill="#093B31" font-weight="700">${val.toLocaleString('id-ID')} views</text>`;
-    }).join('')}
-  </svg>` : '';
-
-  document.getElementById('anBody').innerHTML = analytics.map(a => {
-    const eng = (a.likes||0)+(a.comments||0)+(a.shares||0)+(a.saves||0);
-    const rowER = a.reach > 0 ? ((eng/a.reach)*100).toFixed(1) + '%' : '-';
-    return `<tr>
-      <td>${esc(a.date)}</td>
-      <td><strong>${esc(a.platform)}</strong></td>
-      <td>${esc(a.post_title)}${a.isSimulated ? ' <span class="badge b-sim">Data Simulasi</span>' : ''}</td>
-      <td>${(a.views||0).toLocaleString('id-ID')}</td>
-      <td>${(a.reach||0).toLocaleString('id-ID')}</td>
-      <td>${a.likes||0} / ${a.comments||0} / ${a.shares||0} / ${a.saves||0}</td>
-      <td><strong>${rowER}</strong></td>
-    </tr>`;
-  }).join('');
-}
-
-function importAnalyticsCSV(event) {
-  const file = event.target.files && event.target.files[0]; if (!file) return;
-  const r = new FileReader();
-  r.onload = () => {
-    const lines = String(r.result || '').trim().split(/\r?\n/).filter(Boolean);
-    if (lines.length < 2) { alert('CSV kosong.'); return; }
-    const header = lines[0].split(',').map(h => h.trim().toLowerCase());
-    const idx = k => header.indexOf(k);
-    const parsed = lines.slice(1).map(ln => {
-      const cols = ln.split(',').map(c => c.trim().replace(/^"|"$/g,''));
-      return {
-        date: cols[idx('date')] || '',
-        platform: cols[idx('platform')] || 'Instagram',
-        post_title: cols[idx('post_title')] || 'Tanpa Judul',
-        views: Number(cols[idx('views')] || 0),
-        likes: Number(cols[idx('likes')] || 0),
-        comments: Number(cols[idx('comments')] || 0),
-        shares: Number(cols[idx('shares')] || 0),
-        saves: Number(cols[idx('saves')] || 0),
-        reach: Number(cols[idx('reach')] || 0),
-        isSimulated: false
-      };
-    });
-    analytics = parsed; save(K_ANALYTICS, analytics); renderAnalytics();
-  };
-  r.readAsText(file, 'utf-8');
-}
-
-function renderTokens() {
-  const today = new Date(); let alerts = 0;
-  document.getElementById('tokenBody').innerHTML = tokens.map(t => {
-    const days = Math.ceil((new Date(t.expiry) - today) / 86400000);
-    let badge, cb;
-    if (days <= 0) { alerts++; badge=`<span class="badge b-fail">KEDALUWARSA (${days}h)</span>`; cb=`<span class="badge b-fail">OPEN (JEDA ADAPTER)</span>`; }
-    else if (days <= 14) { alerts++; badge=`<span class="badge b-warn">PERINGATAN (${days} hari lagi)</span>`; cb=`<span class="badge b-warn">SIAGA RENEW</span>`; }
-    else { badge=`<span class="badge b-ok">AMAN (${days} hari)</span>`; cb=`<span class="badge b-ok">CLOSED (NORMAL)</span>`; }
-    return `<tr><td><strong>${esc(t.platform)}</strong></td><td><code>${esc(t.mode)}</code></td><td><input type="date" value="${esc(t.expiry)}" style="width:auto;padding:4px 7px;" onchange="updateToken('${esc(t.id)}', this.value)"></td><td>${badge}</td><td>${cb}</td></tr>`;
-  }).join('');
-  document.getElementById('kpiTokenAlert').textContent = alerts;
-  checkAdapterGate();
-}
-
-function updateToken(id, val) { const t = tokens.find(x => x.id === id); if (!t) return; t.expiry = val; save(K_TOKENS, tokens); renderTokens(); renderAllQueueViews(); }
-
-function renderCompetitors() {
-  document.getElementById('compBody').innerHTML = COMPETITORS.map(c => `<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.price)}</td><td>${esc(c.up)}</td><td>${esc(c.pivot)}</td></tr>`).join('');
-}
-
-function renderChecklist() {
-  const st = load(K_CHECK, {});
-  document.getElementById('reviewChecklist').innerHTML = REVIEW_ITEMS.map(it => `<label class="check-item" style="font-weight:400;margin:0;cursor:pointer;"><input type="checkbox" ${st[it.id]?'checked':''} onchange="toggleCheck('${esc(it.id)}',this.checked)"><span>${esc(it.label)}</span></label>`).join('');
-}
-function toggleCheck(id, val) { const st = load(K_CHECK, {}); st[id] = val; save(K_CHECK, st); }
-
-function downloadBlob(name, content, type) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  const a = document.createElement('a'); a.href = url; a.download = name; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function exportQueueJSON() {
-  downloadBlob('jan_medsos_queue_v2.json', JSON.stringify({ schema:'jan.medsos.queue.v2', exported_at:new Date().toISOString(), owner:'Jakarta AI Native (JAN)', release_gates:RELEASE_GATES, items:posts, token_health:tokens, analytics }, null, 2), 'application/json');
-}
-
-function importQueueJSON(event) {
-  const file = event.target.files && event.target.files[0]; if (!file) return;
-  const r = new FileReader();
-  r.onload = () => {
+  function loadJson(key, fallback) {
     try {
-      const data = JSON.parse(String(r.result || '{}'));
-      if (data.schema !== 'jan.medsos.queue.v2') throw new Error('Schema wajib jan.medsos.queue.v2');
-      if (Array.isArray(data.items)) { posts = data.items; save(K_POSTS, posts); }
-      if (Array.isArray(data.token_health)) { tokens = data.token_health; save(K_TOKENS, tokens); }
-      if (Array.isArray(data.analytics)) { analytics = data.analytics; save(K_ANALYTICS, analytics); }
-      renderAllQueueViews(); renderTokens(); renderAnalytics();
-    } catch (e) { alert('Gagal impor JSON: ' + e.message); }
-  };
-  r.readAsText(file, 'utf-8');
-}
+      const raw = localStorage.getItem(key);
+      if (!raw) return structuredClone(fallback);
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : structuredClone(fallback);
+    } catch (_) {
+      return structuredClone(fallback);
+    }
+  }
 
-function exportQueueCSV() {
-  const cols = ['id','workspace','date','platform','adapter','variant','sha','title','status','liveUrl'];
-  const rows = [cols.join(',')].concat(posts.map(p => cols.map(c => csvCell(p[c])).join(',')));
-  downloadBlob('jan_medsos_queue_v2.csv', rows.join('\n'), 'text/csv;charset=utf-8');
-}
+  function saveAll() {
+    try {
+      localStorage.setItem(STORE_POSTS, JSON.stringify(posts));
+      localStorage.setItem(STORE_METRICS, JSON.stringify(metrics));
+    } catch (_) {}
+  }
 
-function exportAnalyticsCSV() {
-  const cols = ['date','platform','post_title','views','likes','comments','shares','saves','reach'];
-  const rows = [cols.join(',')].concat(analytics.map(a => cols.map(c => csvCell(a[c])).join(',')));
-  downloadBlob('jan_medsos_analytics.csv', rows.join('\n'), 'text/csv;charset=utf-8');
-}
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
-function resetAll() {
-  posts = structuredClone(DEFAULT_POSTS); tokens = structuredClone(DEFAULT_TOKENS); analytics = structuredClone(DEFAULT_ANALYTICS);
-  save(K_POSTS, posts); save(K_TOKENS, tokens); save(K_ANALYTICS, analytics);
-  renderAllQueueViews(); renderTokens(); renderAnalytics();
-}
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+  }
 
-document.getElementById('cDate').value = new Date().toISOString().slice(0, 10);
-renderTemplates();
-renderAllQueueViews();
-renderTokens();
-renderAnalytics();
-renderCompetitors();
-renderChecklist();
+  function isValidLiveUrl(url) {
+    if (!url) return false;
+    try {
+      const u = new URL(url.trim());
+      if (u.protocol !== "https:") return false;
+      return ALLOWED_HOSTS.includes(u.hostname.toLowerCase());
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function checkBrandRules(caption, title) {
+    const text = (title + " " + caption).toLowerCase();
+    const issues = [];
+    if (/\bridwan\b/i.test(text)) {
+      issues.push("Ejaan nama pendiri harus \"Ridhwan\" (dengan huruf h).");
+    }
+    BANNED_WORDS.forEach((w) => {
+      const re = new RegExp("\\b" + w.replace(/\s+/g, "\\s+") + "\\b", "i");
+      if (re.test(text)) {
+        issues.push("Hindari istilah \"" + w + "\" di teks publik.");
+      }
+    });
+    if (/rp\s*\d/i.test(text) && !text.includes("data simulasi")) {
+      issues.push("Jika mencantumkan angka contoh rupiah, tambahkan keterangan \"Data Simulasi\".");
+    }
+    return issues;
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll(".tab").forEach((b) => {
+      b.classList.toggle("active", b.dataset.tab === name);
+    });
+    document.querySelectorAll(".panel").forEach((p) => {
+      p.classList.toggle("active", p.id === "panel-" + name);
+    });
+    if (name === "performa") renderMetrics();
+  }
+
+  function renderKpis() {
+    document.getElementById("kpiTotal").textContent = posts.length;
+    document.getElementById("kpiLive").textContent = posts.filter((p) => p.status === "Sudah Tayang").length;
+    document.getElementById("kpiSched").textContent = posts.filter((p) => p.status === "Terjadwal").length;
+    document.getElementById("kpiDraft").textContent = posts.filter((p) => p.status === "Draf").length;
+  }
+
+  function renderCalendar() {
+    const dowEl = document.getElementById("calDow");
+    const bodyEl = document.getElementById("calBody");
+    document.getElementById("monthLabel").textContent = MONTHS[calMonth] + " " + calYear;
+    dowEl.innerHTML = DOWS.map((d) => '<div class="cal-dow">' + d + "</div>").join("");
+
+    const firstDay = new Date(calYear, calMonth, 1).getDay();
+    const totalDays = new Date(calYear, calMonth + 1, 0).getDate();
+    let html = "";
+    for (let i = 0; i < firstDay; i++) {
+      html += '<div class="cal-cell empty"></div>';
+    }
+    for (let d = 1; d <= totalDays; d++) {
+      const iso = calYear + "-" + String(calMonth + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      const dayPosts = posts.filter((p) => p.date === iso);
+      const chips = dayPosts.slice(0, 2).map((p) => {
+        const cls = p.status === "Sudah Tayang" ? "dot-ok" : (p.status === "Terjadwal" ? "dot-wait" : "dot-draft");
+        return '<div class="dot-item ' + cls + '" title="' + esc(p.title) + '">' + esc(p.channel.slice(0, 2)) + " · " + esc(p.title) + "</div>";
+      }).join("");
+      const more = dayPosts.length > 2 ? '<div style="font-size:10px;color:var(--muted);">+' + (dayPosts.length - 2) + " lagi</div>" : "";
+      html += '<div class="cal-cell" data-date="' + iso + '"><div class="cal-num">' + d + "</div>" + chips + more + "</div>";
+    }
+    bodyEl.innerHTML = html;
+    bodyEl.querySelectorAll(".cal-cell[data-date]").forEach((cell) => {
+      cell.addEventListener("click", () => {
+        document.getElementById("inDate").value = cell.dataset.date;
+        switchTab("tulis");
+        document.getElementById("inTitle").focus();
+      });
+    });
+  }
+
+  function renderQueue() {
+    const ch = document.getElementById("filterChannel").value;
+    const st = document.getElementById("filterStatus").value;
+    const filtered = posts
+      .filter((p) => (ch === "ALL" || p.channel === ch) && (st === "ALL" || p.status === st))
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    const tbody = document.getElementById("queueBody");
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">Belum ada konten sesuai saringan ini.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = filtered.map((p) => {
+      const bCls = p.status === "Sudah Tayang" ? "b-ok" : (p.status === "Terjadwal" ? "b-wait" : "b-draft");
+      const linkHtml = p.url && isValidLiveUrl(p.url)
+        ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" style="color:var(--emerald);font-weight:700;text-decoration:none;">Buka Tautan</a>'
+        : '<span style="color:var(--muted);font-size:12px;">Belum ada</span>';
+      return (
+        "<tr>" +
+          "<td><strong>" + esc(p.date) + "</strong></td>" +
+          "<td>" + esc(p.channel) + "</td>" +
+          "<td><strong>" + esc(p.title) + "</strong><div style=\"font-size:12px;color:var(--muted);margin-top:2px;\">" + esc(p.caption.slice(0, 90)) + (p.caption.length > 90 ? "..." : "") + "</div></td>" +
+          "<td><span class=\"badge " + bCls + "\">" + esc(p.status) + "</span></td>" +
+          "<td>" + linkHtml + "</td>" +
+          "<td style=\"white-space:nowrap;\">" +
+            (p.status !== "Sudah Tayang" ? '<button class="btn btn-soft btn-sm" data-verify="' + esc(p.id) + '">Tandai Tayang</button> ' : "") +
+            '<button class="btn btn-danger btn-sm" data-del="' + esc(p.id) + '">Hapus</button>' +
+          "</td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    tbody.querySelectorAll("[data-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        posts = posts.filter((p) => p.id !== btn.dataset.del);
+        saveAll();
+        refreshAll();
+        showToast("Konten dihapus.");
+      });
+    });
+
+    tbody.querySelectorAll("[data-verify]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = posts.find((p) => p.id === btn.dataset.verify);
+        if (!target) return;
+        const url = window.prompt("Tempel tautan tayang nyata (https://instagram.com/..., tiktok.com, youtube.com, facebook.com, atau threads.net):", target.url || "");
+        if (url === null) return;
+        if (!isValidLiveUrl(url)) {
+          showToast("Tautan ditolak. Gunakan https:// dari kanal resmi.");
+          return;
+        }
+        target.url = url.trim();
+        target.status = "Sudah Tayang";
+        saveAll();
+        refreshAll();
+        showToast("Status diperbarui: Sudah Tayang.");
+      });
+    });
+  }
+
+  function renderTemplates() {
+    const grid = document.getElementById("tplGrid");
+    grid.innerHTML = TEMPLATES.map((t, i) => (
+      '<div class="tpl">' +
+        '<div><span class="badge b-draft">' + esc(t.channel) + "</span></div>" +
+        "<h3>" + esc(t.name) + "</h3>" +
+        "<p>" + esc(t.caption) + "</p>" +
+        '<button type="button" class="btn btn-soft btn-sm" data-tpl="' + i + '">Pakai Template</button>' +
+      "</div>"
+    )).join("");
+    grid.querySelectorAll("[data-tpl]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = TEMPLATES[Number(btn.dataset.tpl)];
+        document.getElementById("inChannel").value = t.channel;
+        document.getElementById("inTitle").value = t.title;
+        document.getElementById("inCaption").value = t.caption;
+        updateCheckBox();
+        showToast("Template dimasukkan ke form.");
+      });
+    });
+  }
+
+  function updateCheckBox() {
+    const title = document.getElementById("inTitle").value.trim();
+    const caption = document.getElementById("inCaption").value.trim();
+    const box = document.getElementById("checkBox");
+    if (!title && !caption) {
+      box.className = "check-box";
+      box.textContent = "Pengecekan otomatis akan muncul saat Anda mengetik caption.";
+      return;
+    }
+    const issues = checkBrandRules(caption, title);
+    if (issues.length === 0) {
+      box.className = "check-box check-ok";
+      box.textContent = "Aman: teks sudah sesuai aturan merek Jakarta AI Native.";
+    } else {
+      box.className = "check-box check-bad";
+      box.innerHTML = "<strong>Perlu diperbaiki:</strong><ul style=\"margin:6px 0 0 18px;\">" + issues.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+    }
+  }
+
+  function renderMetrics() {
+    const totals = metrics.reduce((acc, m) => {
+      acc.views += Number(m.views) || 0;
+      acc.eng += Number(m.engagement) || 0;
+      acc.clicks += Number(m.clicks) || 0;
+      return acc;
+    }, { views: 0, eng: 0, clicks: 0 });
+
+    const rate = totals.views > 0 ? ((totals.eng / totals.views) * 100).toFixed(1) : "0.0";
+    document.getElementById("mViews").textContent = totals.views.toLocaleString("id-ID");
+    document.getElementById("mEngage").textContent = totals.eng.toLocaleString("id-ID");
+    document.getElementById("mClicks").textContent = totals.clicks.toLocaleString("id-ID");
+    document.getElementById("mRate").textContent = rate + "%";
+
+    const byChannel = {};
+    metrics.forEach((m) => {
+      const k = m.channel || "Lainnya";
+      byChannel[k] = (byChannel[k] || 0) + (Number(m.views) || 0);
+    });
+    const entries = Object.entries(byChannel).sort((a, b) => b[1] - a[1]);
+    const chartEl = document.getElementById("chartArea");
+    if (entries.length === 0) {
+      chartEl.innerHTML = '<p style="color:var(--muted);font-size:13px;">Belum ada data performa.</p>';
+      return;
+    }
+    const maxVal = Math.max(...entries.map((e) => e[1]), 1);
+    const barH = 30;
+    const gap = 14;
+    const h = entries.length * (barH + gap) + 16;
+    const w = 640;
+    const bars = entries.map(([label, val], idx) => {
+      const y = 8 + idx * (barH + gap);
+      const bw = Math.max(8, Math.round((val / maxVal) * 410));
+      return (
+        '<text x="0" y="' + (y + 20) + '" fill="#1B2A26" font-size="13" font-weight="700">' + esc(label) + "</text>" +
+        '<rect x="120" y="' + y + '" width="410" height="' + barH + '" rx="7" fill="#F2ECE0"></rect>' +
+        '<rect x="120" y="' + y + '" width="' + bw + '" height="' + barH + '" rx="7" fill="#0F5C4D"></rect>' +
+        '<text x="542" y="' + (y + 20) + '" fill="#093B31" font-size="13" font-weight="700">' + val.toLocaleString("id-ID") + "</text>"
+      );
+    }).join("");
+    chartEl.innerHTML = '<svg viewBox="0 0 ' + w + " " + h + '" width="100%" style="max-width:680px;display:block;" role="img" aria-label="Grafik tayangan per kanal">' + bars + "</svg>";
+  }
+
+  function safeCsvCell(val) {
+    let s = String(val == null ? "" : val).replace(/"/g, '""');
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s + '"';
+  }
+
+  function downloadFile(name, content, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function refreshAll() {
+    renderKpis();
+    renderCalendar();
+    renderQueue();
+    renderMetrics();
+  }
+
+  document.querySelectorAll(".tab").forEach((b) => {
+    b.addEventListener("click", () => switchTab(b.dataset.tab));
+  });
+  document.getElementById("btnQuickNew").addEventListener("click", () => {
+    switchTab("tulis");
+    document.getElementById("inTitle").focus();
+  });
+  document.getElementById("btnPrevMonth").addEventListener("click", () => {
+    calMonth -= 1;
+    if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+    renderCalendar();
+  });
+  document.getElementById("btnNextMonth").addEventListener("click", () => {
+    calMonth += 1;
+    if (calMonth > 11) { calMonth = 0; calYear += 1; }
+    renderCalendar();
+  });
+  document.getElementById("filterChannel").addEventListener("change", renderQueue);
+  document.getElementById("filterStatus").addEventListener("change", renderQueue);
+  document.getElementById("btnReset").addEventListener("click", () => {
+    posts = structuredClone(DEFAULT_POSTS);
+    metrics = structuredClone(DEFAULT_METRICS);
+    saveAll();
+    refreshAll();
+    showToast("Data contoh dikembalikan.");
+  });
+  document.getElementById("inTitle").addEventListener("input", updateCheckBox);
+  document.getElementById("inCaption").addEventListener("input", updateCheckBox);
+  document.getElementById("btnClearForm").addEventListener("click", () => {
+    document.getElementById("postForm").reset();
+    document.getElementById("inDate").value = "2026-12-30";
+    updateCheckBox();
+  });
+
+  document.getElementById("postForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const channel = document.getElementById("inChannel").value;
+    const date = document.getElementById("inDate").value;
+    const status = document.getElementById("inStatus").value;
+    const title = document.getElementById("inTitle").value.trim();
+    const caption = document.getElementById("inCaption").value.trim();
+    const url = document.getElementById("inUrl").value.trim();
+
+    const issues = checkBrandRules(caption, title);
+    if (issues.length > 0) {
+      updateCheckBox();
+      showToast("Perbaiki catatan merek sebelum menyimpan.");
+      return;
+    }
+    if (status === "Sudah Tayang" && !isValidLiveUrl(url)) {
+      showToast("Status Sudah Tayang wajib memakai tautan https:// kanal resmi.");
+      return;
+    }
+    posts.push({ id: "p" + Date.now(), date, channel, title, caption, status, url });
+    saveAll();
+    document.getElementById("postForm").reset();
+    document.getElementById("inDate").value = date;
+    updateCheckBox();
+    refreshAll();
+    switchTab("jadwal");
+    showToast("Konten tersimpan ke jadwal.");
+  });
+
+  document.getElementById("inCsv").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const lines = String(reader.result || "").split(/\r?\n/).filter((l) => l.trim());
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(",").map((x) => x.trim().replace(/^"|"$/g, ""));
+        if (cols.length < 5) continue;
+        rows.push({
+          date: cols[0],
+          channel: cols[1] || "Instagram",
+          views: Number(cols[2]) || 0,
+          engagement: Number(cols[3]) || 0,
+          clicks: Number(cols[4]) || 0
+        });
+      }
+      if (rows.length === 0) {
+        showToast("Format CSV tidak terbaca.");
+        return;
+      }
+      metrics = rows;
+      saveAll();
+      renderMetrics();
+      showToast("Berhasil memuat " + rows.length + " baris data.");
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  document.getElementById("btnExportCsv").addEventListener("click", () => {
+    const header = "tanggal,kanal,tayangan,interaksi,klik";
+    const lines = metrics.map((m) => [m.date, m.channel, m.views, m.engagement, m.clicks].map(safeCsvCell).join(","));
+    downloadFile("pantau_medsos_performa.csv", [header].concat(lines).join("\n"), "text/csv;charset=utf-8");
+  });
+
+  document.getElementById("btnExportJson").addEventListener("click", () => {
+    const payload = JSON.stringify({ posts, metrics }, null, 2);
+    downloadFile("pantau_medsos_cadangan.json", payload, "application/json");
+  });
+
+  document.getElementById("inJson").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || "{}"));
+        if (Array.isArray(data.posts)) posts = data.posts;
+        if (Array.isArray(data.metrics)) metrics = data.metrics;
+        saveAll();
+        refreshAll();
+        showToast("Data cadangan berhasil dipulihkan.");
+      } catch (_) {
+        showToast("Berkas cadangan tidak valid.");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  document.getElementById("inDate").value = "2026-12-30";
+  renderTemplates();
+  refreshAll();
+})();
 </script>
 </body>
 </html>
